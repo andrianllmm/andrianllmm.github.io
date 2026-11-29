@@ -169,7 +169,7 @@ cv:
         details: "PostgreSQL, Supabase, Firebase"
 
       - label: Tools
-        details: "n8n, Git, Docker, CI/CD, Stripe, Vercel, Render, Railway"
+        details: "n8n, Git, Docker, AWS, CI/CD, Stripe, Vercel, Render, Railway"
 
 design:
   theme: sb2nov

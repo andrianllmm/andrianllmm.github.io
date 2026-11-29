@@ -43,6 +43,7 @@ export const skills = {
   n8n: { name: "n8n", icon: "simple-icons:n8n" },
   git: { name: "Git", icon: "simple-icons:git" },
   docker: { name: "Docker", icon: "simple-icons:docker" },
+  aws: { name: "AWS", icon: "simple-icons:amazonwebservices" },
   vercel: { name: "Vercel", icon: "simple-icons:vercel" },
   render: { name: "Render", icon: "simple-icons:render" },
   railway: { name: "Railway", icon: "simple-icons:railway" },
@@ -94,5 +95,5 @@ export const skillGroups = {
     "firebase",
   ],
 
-  Tools: ["n8n", "git", "docker", "vercel", "render", "railway"],
+  Tools: ["n8n", "git", "docker", "aws", "vercel", "render", "railway"],
 } satisfies Record<string, readonly SkillKey[]>;
