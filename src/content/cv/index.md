@@ -199,7 +199,7 @@ _Oct 2025_
 
 # Skills
 
-**Programming Languages:** Python, TypeScript, JavaScript, Java
+**Programming Languages:** Python, TypeScript, JavaScript, Java, R
 
 **AI / ML:** PyTorch, TensorFlow, Scikit-learn, Pandas, LangChain, LangGraph, RAG pipelines, vector databases (pgvector), LLM evaluation
 
