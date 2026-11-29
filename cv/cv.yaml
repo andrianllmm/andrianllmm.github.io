@@ -154,7 +154,7 @@ cv:
 
     skills:
       - label: Programming Languages
-        details: "Python, TypeScript, JavaScript, Java"
+        details: "Python, TypeScript, JavaScript, Java, R"
 
       - label: AI / ML
         details: "PyTorch, TensorFlow, Scikit-learn, Pandas, LangChain, LangGraph, RAG pipelines, vector databases (pgvector), LLM evaluation"
