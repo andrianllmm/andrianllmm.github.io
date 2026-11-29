@@ -21,6 +21,7 @@ export const PINNED_SKILLS = [
   "pandas",
   "tensorflow",
   "pytorch",
+  "aws",
 ];
 
 export const PINNED_WORK = ["sentimo"];
