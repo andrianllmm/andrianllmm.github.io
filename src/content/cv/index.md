@@ -209,4 +209,4 @@ _Oct 2025_
 
 **Databases:** PostgreSQL, Supabase, Firebase
 
-**Tools:** n8n, Git, Docker, CI/CD, Stripe, Vercel, Render, Railway
+**Tools:** n8n, Git, Docker, AWS, CI/CD, Stripe, Vercel, Render, Railway
