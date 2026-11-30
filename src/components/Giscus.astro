@@ -1,20 +1,36 @@
-<div class="giscus"></div>
+---
+// giscus.app fetches the theme CSS itself, so it must be a public URL.
+const themeBase = new URL("/", Astro.site).toString();
+---
 
-<script
-  is:inline
-  data-astro-rerun
-  src="https://giscus.app/client.js"
-  data-repo="andrianllmm/andrianllmm.github.io"
-  data-repo-id="R_kgDOO9Hw9g"
-  data-category="General"
-  data-category-id="DIC_kwDOO9Hw9s4Cr0UZ"
-  data-mapping="pathname"
-  data-strict="0"
-  data-reactions-enabled="1"
-  data-emit-metadata="0"
-  data-input-position="top"
-  data-theme="https://andrianllmm.dev/giscus-dark.css"
-  data-lang="en"
-  data-loading="lazy"
-  crossorigin="anonymous"
-  async></script>
+<div class="giscus" data-theme-base={themeBase}></div>
+
+<script is:inline data-astro-rerun>
+  (() => {
+    const container = document.querySelector(".giscus");
+    if (!container) return;
+
+    const isDark = document.documentElement.classList.contains("dark");
+    const theme = `${container.dataset.themeBase}giscus-${isDark ? "dark" : "light"}.css`;
+
+    const script = document.createElement("script");
+    script.src = "https://giscus.app/client.js";
+    script.async = true;
+    script.crossOrigin = "anonymous";
+    Object.assign(script.dataset, {
+      repo: "andrianllmm/andrianllmm.github.io",
+      repoId: "R_kgDOO9Hw9g",
+      category: "General",
+      categoryId: "DIC_kwDOO9Hw9s4Cr0UZ",
+      mapping: "pathname",
+      strict: "0",
+      reactionsEnabled: "1",
+      emitMetadata: "0",
+      inputPosition: "top",
+      theme,
+      lang: "en",
+      loading: "lazy",
+    });
+    container.appendChild(script);
+  })();
+</script>
