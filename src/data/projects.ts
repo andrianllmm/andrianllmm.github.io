@@ -214,6 +214,8 @@ export const projects: Project[] = [
     image: "/images/projects/project-hermes/preview.gif",
     relatedCaseStudies: ["project-hermes"],
     relatedPosts: ["komsaihack26-reflections"],
+    archived: true,
+    supersededBy: "migo",
   },
   {
     id: "renux",
