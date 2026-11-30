@@ -31,7 +31,7 @@ export const work: WorkItem[] = [
     location: "Iloilo, Philippines",
     startDate: "2026-09",
     description:
-      "Founding officer leading research and development. Designed and led DataLeaks, a 6-session workshop series taking 100+ members from NumPy and Pandas through data cleaning, EDA, Git, statistical learning, and machine learning, capped by an independent mini-project.",
+      "Founding officer leading research and development for 100+ members. Designed and led DataLeaks, a 6-session workshop series from NumPy and Pandas through data cleaning, EDA, Git, statistical learning, and machine learning, capped by an independent mini-project.",
     skills: ["python", "numpy", "pandas", "sklearn", "git"],
   },
   {
@@ -101,7 +101,6 @@ export const work: WorkItem[] = [
     employmentType: "Volunteer",
     location: "Remote",
     startDate: "2026-01",
-    endDate: "2026-05",
     description:
       "Contributed to the organization's website and built a data visualization site featured by the organization, reaching 1,000+ viewers.",
     skills: [
@@ -124,7 +123,6 @@ export const work: WorkItem[] = [
     employmentType: "Volunteer",
     location: "Remote",
     startDate: "2025-09",
-    endDate: "2026-05",
     description:
       "Designed system architecture and implemented a CMS, authentication, RBAC, and media uploads for 50+ editorial users; built a content migration pipeline for 300+ legacy articles.",
     skills: [
