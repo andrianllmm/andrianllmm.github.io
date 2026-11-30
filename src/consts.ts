@@ -9,20 +9,20 @@ export const SITE: Site = {
 };
 
 export const PINNED_SKILLS = [
+  "python",
   "typescript",
-  "react",
+  "pytorch",
+  "tensorflow",
+  "huggingface",
+  "sklearn",
+  "pandas",
+  "opencv",
+  "langchain",
+  "fastapi",
   "nextjs",
   "reactNative",
-  "expo",
-  "astro",
-  "tailwind",
-  "python",
-  "django",
-  "fastapi",
-  "pandas",
-  "tensorflow",
-  "pytorch",
-  "aws",
+  "postgresql",
+  "docker",
 ];
 
 export const PINNED_WORK = ["sentimo"];
