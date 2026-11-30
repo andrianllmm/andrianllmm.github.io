@@ -190,6 +190,18 @@ export const projects: Project[] = [
     relatedCaseStudies: ["miago"],
   },
   {
+    id: "migo",
+    title: "MIGO",
+    description:
+      "Incident intake for MDRRMO through Messenger, with AI-parsed reports",
+    startDate: "2026-03",
+    demoURL: "https://migoph.pages.dev",
+    repoURL: "https://github.com/sleeping-angels/migo",
+    skills: ["nestjs", "react", "typescript", "postgresql", "tailwind"],
+    image: "/images/projects/migo/preview.jpg",
+    relatedCaseStudies: ["project-hermes"],
+  },
+  {
     id: "project-hermes",
     title: "Project HERMES",
     description:
