@@ -14,6 +14,8 @@ type Props = {
   modifiedDate?: Date;
   type?: "website" | "article";
   keywords?: string[];
+  /** Set false when `title` is already the full page title. */
+  appendSiteTitle?: boolean;
 };
 
 const {
@@ -25,6 +27,7 @@ const {
   modifiedDate,
   type,
   keywords,
+  appendSiteTitle = true,
 } = Astro.props;
 ---
 
@@ -32,7 +35,7 @@ const {
 <html lang="en">
   <head>
     <Head
-      title={`${title} | ${SITE.TITLE}`}
+      title={appendSiteTitle ? `${title} | ${SITE.TITLE}` : title}
       description={description}
       image={image}
       author={author}
