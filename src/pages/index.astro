@@ -135,7 +135,11 @@ const positions = [
 ];
 ---
 
-<Layout title={HOME.TITLE} description={HOME.DESCRIPTION}>
+<Layout
+  title={`${SITE.TITLE} | ${HOME.TITLE}`}
+  description={HOME.DESCRIPTION}
+  appendSiteTitle={false}
+>
   <Fragment slot="head">
     <StructuredData data={personData} />
     <StructuredData data={websiteData} />
