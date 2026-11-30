@@ -26,7 +26,7 @@ But the conversational front end is only half the problem. What happens after th
 
 <Image src={preview} alt="A preview of the website" data-zoomable />
 
-The voice agent doesn't touch booking data directly. It only handles the conversation: figuring out whether someone wants to schedule, reschedule, or cancel, and pulling out the property, date, and time from however they phrase it. It then hands off a structured request to an automation layer built in n8n, where the scheduling logic actually lives.
+The voice agent doesn't touch booking data directly. It only handles the conversation: figuring out whether someone wants to schedule, reschedule, or cancel, and pulling out the property, date, and time from however they phrase it. It then hands off a structured request to an automation layer built in n8n, where the scheduling logic lives.
 
 ### Turning a request into a confirmed booking
 
@@ -52,7 +52,7 @@ This one runs every 15 minutes, checking for bookings coming up in roughly three
 
 ## What this changed
 
-Booking a viewing no longer depends on a staff member reading a form and manually checking a calendar. The conflict check that used to happen in someone's head now happens before a slot is even offered back, so a confirmed booking is actually free. It also cut no-shows, since reminders now go out automatically instead of depending on someone remembering.
+Booking a viewing no longer depends on a staff member reading a form and manually checking a calendar. The conflict check that used to happen in someone's head now happens before a slot is even offered back, so a confirmed booking is free. It also cut no-shows, since reminders now go out automatically instead of depending on someone remembering.
 
 ## What I learned
 

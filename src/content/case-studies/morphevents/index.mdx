@@ -17,9 +17,9 @@ That worked, but it only worked once per person, then kept making you prove who 
 
 Someone checks right after the event, comes back days later once more photos are up, maybe helps a friend find a shared photo. Every visit started the same way: take a selfie, upload it, wait for the match, even though the app had already matched your face the first time. Selfie search is fine for getting someone into the gallery once. It's bad at making them come back.
 
-## The idea: let people identify themselves instead of proving it every time
+## Letting people identify themselves once
 
-The app already detected every face in every photo, it just threw that information away the moment a search finished. What if attendees could recognize themselves in a lineup of already-detected faces instead of searching again?
+The app already detected every face in every photo, but it threw that information away the moment a search finished. What if attendees could recognize themselves in a lineup of already-detected faces instead of searching again?
 
 Face clustering does that. It groups every detected face in an event by who it belongs to and lets attendees pick themselves out instead of re-uploading a selfie. Once you're in a cluster, you're identified for as long as the event's gallery exists, not just for one search.
 
@@ -45,7 +45,7 @@ So I moved face recognition in-house. DeepFace generates a 512-dimensional embed
   data-zoomable
 />
 
-## What clustering unlocked
+## What clustering made possible
 
 ### Browsing instead of searching
 
