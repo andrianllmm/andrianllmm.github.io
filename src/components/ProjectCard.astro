@@ -37,7 +37,16 @@ const skills = project.skills
     )
   }
   <div class="flex flex-1 flex-col justify-end gap-1">
-    <div class="line-clamp-2 font-semibold">{project.title}</div>
+    <div class="flex items-start justify-between gap-2">
+      <div class="line-clamp-2 font-semibold">{project.title}</div>
+      {
+        project.archived && (
+          <span class="text-muted-foreground shrink-0 rounded border px-1.5 py-0.5 text-xs">
+            Archived
+          </span>
+        )
+      }
+    </div>
     <div class="line-clamp-2 text-sm group-hover:line-clamp-6 sm:line-clamp-3">
       {project.description}
     </div>

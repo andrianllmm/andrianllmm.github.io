@@ -7,8 +7,10 @@ import BackToPrevious from "@components/BackToPrevious.astro";
 import Link from "@components/Link.astro";
 import SkillBadge from "@components/SkillBadge.astro";
 import RelatedContent from "@components/RelatedContent.astro";
+import Callout from "@components/Callout.astro";
 import { projects } from "@data/projects";
 import { resolveRelatedContent } from "@lib/relatedContent";
+import { resolveSuccessor } from "@lib/projects";
 
 export async function getStaticPaths() {
   return projects
@@ -20,6 +22,7 @@ export async function getStaticPaths() {
 }
 
 const project = Astro.props;
+const successor = resolveSuccessor(project, projects);
 const { posts, caseStudies } = await resolveRelatedContent(
   project.relatedPosts,
   project.relatedCaseStudies,
@@ -35,6 +38,25 @@ const { posts, caseStudies } = await resolveRelatedContent(
     <div class="animate">
       <BackToPrevious href="/projects">Back to projects</BackToPrevious>
     </div>
+    {
+      project.archived && (
+        <div class="animate">
+          <Callout type="info">
+            This project is archived.
+            {successor && (
+              <>
+                {" "}
+                It continues as{" "}
+                <Link href={`/projects/${successor.id}`}>
+                  {successor.title}
+                </Link>
+                .
+              </>
+            )}
+          </Callout>
+        </div>
+      )
+    }
     <div class="animate my-10 space-y-1">
       <div class="flex flex-wrap justify-between">
         <div class="flex items-center gap-1.5">
