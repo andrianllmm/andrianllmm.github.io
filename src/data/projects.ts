@@ -146,7 +146,8 @@ export const projects: Project[] = [
     title: "LUNOP",
     description:
       "Leptospirosis surge forecasting and response planning after floods",
-    startDate: "2026-10",
+    startDate: "2026-09",
+    endDate: "2026-11",
     demoURL: "https://lunop.vercel.app",
     repoURL: "https://github.com/andrianllmm/lunop",
     skills: ["python", "pandas", "typescript", "nextjs", "postgresql"],
@@ -158,7 +159,7 @@ export const projects: Project[] = [
     id: "manobela",
     title: "Manobela",
     description: "A driver monitoring mobile app using computer vision",
-    startDate: "2026-01",
+    startDate: "2025-12",
     endDate: "2026-02",
     demoURL: "https://manobela.andrianllmm.dev",
     repoURL: "https://github.com/popcorn-prophets/manobela",
