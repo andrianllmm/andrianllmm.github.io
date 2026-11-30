@@ -63,6 +63,15 @@ cv:
           - "Led a 5-person team through two-week Agile sprints with sprint reviews, organizing 40+ user stories into epics and parallel ownership tracks."
           - "Built an ongoing client relationship with the MDRRMO office through recurring on-site interviews and progress reviews, using their feedback to shape and validate requirements each sprint."
 
+      - name: "[LUNOP](https://github.com/andrianllmm/lunop) (PJDSC 2026)"
+        start_date: 2026-09
+        end_date: 2026-11
+        summary: "Leptospirosis surge forecasting and response planning tool for the Iloilo City Health Office."
+        highlights:
+          - "Modeled weekly cases with negative binomial regression on lagged rainfall, pooled across 12 cities for stability."
+          - "Backtested on held-out storms against seasonal baselines after tree models failed to beat a naive last-week forecast."
+          - "Turned forecasts into ranked barangay priorities and dated actions, refreshed daily via a GitHub Actions job."
+
       - name: "[Grizzly](https://github.com/andrianllmm/grizzly)"
         start_date: 2026-08
         end_date: present
@@ -140,10 +149,6 @@ cv:
       - name: Hack Iloilo 2026 (Iloilo Provincial Government)
         date: 2026-10
         summary: "Champion — led a 5-person team to build a capacity planning platform with SMS booking for a provincial rice processing complex, out of 10 finalist teams."
-
-      - name: Philippine Junior Data Science Challenge 2026 (UP DSSoc)
-        date: 2026-10
-        summary: "Participant — built LUNOP, a leptospirosis surge forecasting and response planning tool for the Iloilo City Health Office."
 
       - name: Hack4Gov National CTF 2026 (DICT & CERT-PH)
         date: 2026-10

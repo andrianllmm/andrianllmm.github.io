@@ -75,6 +75,18 @@ Incident intake system for MDRRMO Miagao that turns resident Messenger reports i
 
 - Built an ongoing client relationship with the MDRRMO office through recurring on-site interviews and progress reviews, using their feedback to shape and validate requirements each sprint.
 
+## **[LUNOP](https://github.com/andrianllmm/lunop) (PJDSC 2026)**
+
+_Sept 2026 – Nov 2026_
+
+Leptospirosis surge forecasting and response planning tool for the Iloilo City Health Office.
+
+- Modeled weekly cases with negative binomial regression on lagged rainfall, pooled across 12 cities for stability.
+
+- Backtested on held-out storms against seasonal baselines after tree models failed to beat a naive last-week forecast.
+
+- Turned forecasts into ranked barangay priorities and dated actions, refreshed daily via a GitHub Actions job.
+
 ## **[Grizzly](https://github.com/andrianllmm/grizzly)**
 
 _Aug 2026 – present_
@@ -178,12 +190,6 @@ Regional Champion and National Qualifier — co-founded sentimo, an AI accountin
 _Oct 2026_
 
 Champion — led a 5-person team to build a capacity planning platform with SMS booking for a provincial rice processing complex, out of 10 finalist teams.
-
-## **Philippine Junior Data Science Challenge 2026 (UP DSSoc)**
-
-_Oct 2026_
-
-Participant — built LUNOP, a leptospirosis surge forecasting and response planning tool for the Iloilo City Health Office.
 
 ## **Hack4Gov National CTF 2026 (DICT & CERT-PH)**
 
