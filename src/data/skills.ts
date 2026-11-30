@@ -9,6 +9,7 @@ export const skills = {
   typescript: { name: "TypeScript", icon: "simple-icons:typescript" },
   java: { name: "Java", icon: "devicon-plain:java" },
   r: { name: "R", icon: "simple-icons:r" },
+  rust: { name: "Rust", icon: "simple-icons:rust" },
   react: { name: "React", icon: "simple-icons:react" },
   nextjs: { name: "Next.js", icon: "simple-icons:nextdotjs" },
   nestjs: { name: "NestJS", icon: "simple-icons:nestjs" },
@@ -53,7 +54,7 @@ export const skills = {
 export type SkillKey = keyof typeof skills;
 
 export const skillGroups = {
-  Languages: ["python", "javascript", "typescript", "java", "r"],
+  Languages: ["python", "javascript", "typescript", "java", "r", "rust"],
 
   "AI / ML": [
     "numpy",
