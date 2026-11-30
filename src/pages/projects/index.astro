@@ -1,5 +1,6 @@
 ---
 import Layout from "@layouts/Layout.astro";
+import { Icon } from "astro-icon/components";
 import Container from "@components/Container.astro";
 import BackToPrevious from "@components/BackToPrevious.astro";
 import ProjectCard from "@components/ProjectCard.astro";
@@ -51,20 +52,22 @@ const archivedProjects = archived.sort(byRecency);
 
         {
           archivedProjects.length > 0 && (
-            <>
-              <h2 class="animate pt-6 font-semibold">Archived</h2>
-              <p class="animate text-muted-foreground">
-                Projects I no longer maintain, including prototypes that grew
-                into something else.
-              </p>
-              <ul class="animate not-prose grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <details id="archived" class="animate group pt-6">
+              <summary class="flex cursor-pointer list-none items-center gap-1.5 font-semibold [&::-webkit-details-marker]:hidden">
+                <Icon
+                  name="lucide:chevron-right"
+                  class="size-4 transition-transform group-open:rotate-90"
+                />
+                Archived ({archivedProjects.length})
+              </summary>
+              <ul class="not-prose mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {archivedProjects.map((project) => (
                   <li>
                     <ProjectCard project={project} />
                   </li>
                 ))}
               </ul>
-            </>
+            </details>
           )
         }
       </div>
