@@ -32,3 +32,6 @@ __pycache__/
 .cursor
 .cursorrules
 .gemini
+
+# Internship tracker link (repo is public)
+.agents/skills/internship-context/local.md
