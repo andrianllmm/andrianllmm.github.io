@@ -4,6 +4,7 @@ import {
   PINNED_WORK,
   PINNED_ACHIEVEMENTS,
   PINNED_EDUCATION,
+  MAINTAINED_PROJECTS,
   PINNED_POSTS,
   PINNED_CASE_STUDIES,
   PINNED_SKILLS,
@@ -30,6 +31,7 @@ import Contact from "@components/Contact.astro";
 import StructuredData from "@components/StructuredData.astro";
 import Timeline from "@components/Timeline.astro";
 import GithubContributions from "@components/GithubContributions.astro";
+import MaintainedRepos from "@components/MaintainedRepos.astro";
 import { tags as allTags } from "@data/tags";
 import { education } from "@data/education";
 import { projects as allProjectsData } from "@data/projects";
@@ -375,6 +377,8 @@ const positions = [
               See my contributions
             </Link>
           </div>
+
+          <MaintainedRepos projectIds={MAINTAINED_PROJECTS} />
 
           <GithubContributions username="andrianllmm" />
         </section>
