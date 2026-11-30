@@ -70,7 +70,17 @@ export const work: WorkItem[] = [
     endDate: "2026-08",
     description:
       "Built an AI voice booking agent and a face clustering pipeline for photo search.",
-    skills: ["n8n", "langchain", "langgraph", "python", "fastapi", "nextjs"],
+    skills: [
+      "n8n",
+      "langchain",
+      "langgraph",
+      "python",
+      "fastapi",
+      "nextjs",
+      "postgresql",
+      "pgvector",
+      "redis",
+    ],
     proofImage: "/images/work/morphelabs/certificate-of-completion.png",
     relatedCaseStudies: ["morphevents", "morphestate"],
   },
@@ -86,7 +96,14 @@ export const work: WorkItem[] = [
     endDate: "2026-08",
     description:
       "Built an LLM metering and billing engine and a hybrid retrieval answer pipeline.",
-    skills: ["python", "fastapi", "javascript", "express"],
+    skills: [
+      "python",
+      "fastapi",
+      "javascript",
+      "express",
+      "postgresql",
+      "stripe",
+    ],
     proofURL:
       "https://internship.flyrank.ai/verify/FR-D11-7EAB6-543B4?first_name=Andrian",
     proofImage: "/images/work/flyrank/certificate-of-completion.png",
