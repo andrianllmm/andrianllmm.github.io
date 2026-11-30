@@ -26,12 +26,7 @@ export const PINNED_SKILLS = [
 
 export const PINNED_WORK = ["sentimo"];
 
-export const PINNED_PROJECTS = [
-  "manobela",
-  "project-hermes",
-  "iskommerce",
-  "grizzly",
-];
+export const PINNED_PROJECTS = ["manobela", "migo", "iskommerce", "grizzly"];
 
 export const PINNED_ACHIEVEMENTS = [
   "psc11",
