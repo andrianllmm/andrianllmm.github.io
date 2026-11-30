@@ -92,6 +92,6 @@ print(stem.suf)
 
 ## What I learned
 
-This project changed how I thought about language processing. I assumed stemming mostly meant chopping off prefixes and suffixes, but the more examples I tested, the more exceptions I found. It also changed how I think about building software: TglStemmer could have stayed an internal utility, but splitting it into its own library made both projects better, letting the stemmer handle Tagalog morphology while TagLID focused on identification.
+I assumed stemming mostly meant chopping off prefixes and suffixes, but the more examples I tested, the more exceptions I found. TglStemmer could also have stayed an internal utility. Splitting it into its own library made both projects better, since the stemmer handles Tagalog morphology while TagLID focuses on identification.
 
 Recently a researcher opened a pull request after using TglStemmer in their own work, a nice reminder that a tool built for one problem can end up helping someone else with theirs.
