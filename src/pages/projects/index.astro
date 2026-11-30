@@ -4,21 +4,24 @@ import Container from "@components/Container.astro";
 import BackToPrevious from "@components/BackToPrevious.astro";
 import ProjectCard from "@components/ProjectCard.astro";
 import { PROJECTS } from "@consts";
-import { projects as allProjects } from "@data/projects";
+import { projects as allProjects, type Project } from "@data/projects";
+import { partitionArchived } from "@lib/projects";
 
-const projects = allProjects
-  .filter((project) => !project.draft)
-  .sort((a, b) => {
-    const aEnd = a.endDate;
-    const bEnd = b.endDate;
-    if (aEnd === undefined && bEnd !== undefined) return -1; // a is ongoing
-    if (bEnd === undefined && aEnd !== undefined) return 1; // b is ongoing
-    if (aEnd !== undefined && bEnd !== undefined) {
-      const endCompare = new Date(bEnd).getTime() - new Date(aEnd).getTime();
-      if (endCompare !== 0) return endCompare;
-    }
-    return new Date(a.startDate).getTime() - new Date(b.startDate).getTime();
-  });
+const byRecency = (a: Project, b: Project) => {
+  const aEnd = a.endDate;
+  const bEnd = b.endDate;
+  if (aEnd === undefined && bEnd !== undefined) return -1; // a is ongoing
+  if (bEnd === undefined && aEnd !== undefined) return 1; // b is ongoing
+  if (aEnd !== undefined && bEnd !== undefined) {
+    const endCompare = new Date(bEnd).getTime() - new Date(aEnd).getTime();
+    if (endCompare !== 0) return endCompare;
+  }
+  return new Date(a.startDate).getTime() - new Date(b.startDate).getTime();
+};
+
+const { active, archived } = partitionArchived(allProjects);
+const projects = active.sort(byRecency);
+const archivedProjects = archived.sort(byRecency);
 ---
 
 <Layout title={PROJECTS.TITLE} description={PROJECTS.DESCRIPTION}>
@@ -45,6 +48,25 @@ const projects = allProjects
             ))
           }
         </ul>
+
+        {
+          archivedProjects.length > 0 && (
+            <>
+              <h2 class="animate pt-6 font-semibold">Archived</h2>
+              <p class="animate text-muted-foreground">
+                Projects I no longer maintain, including prototypes that grew
+                into something else.
+              </p>
+              <ul class="animate not-prose grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {archivedProjects.map((project) => (
+                  <li>
+                    <ProjectCard project={project} />
+                  </li>
+                ))}
+              </ul>
+            </>
+          )
+        }
       </div>
     </aside>
   </Container>
