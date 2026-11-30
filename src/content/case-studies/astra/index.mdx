@@ -17,7 +17,7 @@ Astra is a code similarity detection system that analyzes Python assignments bas
 
 ## Why we built it
 
-Astra started from an observation in our own classes: some programming assignments looked suspiciously similar. We didn't care why. We wanted a way to actually measure similarity between two pieces of code.
+Astra started in our own classes, where some programming assignments looked suspiciously similar. We didn't care why. We wanted a way to measure similarity between two pieces of code.
 
 Text comparison doesn't work well for this. Two programs can solve the same problem while looking completely different because of renamed variables, formatting, or reordered functions, and two files can look different as plain text while sharing nearly identical logic. Since this was an algorithms course project, we treated it as one: code isn't just text, it has structure, so Astra asks whether two files are built from similar structures instead of similar words.
 

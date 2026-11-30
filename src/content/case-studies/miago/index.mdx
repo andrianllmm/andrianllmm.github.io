@@ -48,7 +48,7 @@ Riders use a job-based system where they see available deliveries and accept job
 
 MiaGo uses a modular monolith with separate modules for authentication, users, stores, orders, and deliveries, following a controller-service-repository structure that keeps business logic separate from database operations.
 
-I built the database directly with PostgreSQL instead of an ORM, a deliberate choice: working with raw SQL gave me a better sense of how data was actually stored and queried. Slonik and Zod kept types consistent between the database and application.
+I built the database directly with PostgreSQL instead of an ORM on purpose. Working with raw SQL gave me a better sense of how data was stored and queried. Slonik and Zod kept types consistent between the database and application.
 
 ### Role-based access control
 

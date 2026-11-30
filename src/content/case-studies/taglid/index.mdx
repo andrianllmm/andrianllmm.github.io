@@ -20,7 +20,7 @@ The first version wasn't meant for anyone else, just a script to automate part o
 
 ## Building a rule-based language identifier
 
-The core idea is simple: if a word appears in the Tagalog dictionary, classify it as Tagalog, and same for English. Reality wasn't that simple. I built the dictionaries by scraping Pinoy Dictionary and parsing the GCIDE English dictionary, and added frequency lists from the Leipzig Corpora Collection for another signal.
+The starting point was dictionary lookup. If a word appears in the Tagalog dictionary, classify it as Tagalog, and same for English. Reality wasn't that simple. I built the dictionaries by scraping Pinoy Dictionary and parsing the GCIDE English dictionary, and added frequency lists from the Leipzig Corpora Collection for another signal.
 
 That mattered for words that exist in both languages. Take **"at."** In English it's a preposition, in Tagalog it means "and," and a dictionary lookup alone can't tell which one applies since both are technically correct. TagLID compares how frequently the word appears in each language instead and picks the more likely match.
 
