@@ -55,7 +55,7 @@ Astra doesn't use machine learning or vector embeddings. It converts code struct
 
 The pipeline: parse the source into an AST, normalize it, extract structural chunks, convert those chunks into sequences, then score similarity between submissions.
 
-The hard part wasn't implementing the comparison algorithm. It was deciding what information actually matters. Strip out too much structure and unrelated programs start looking similar. Keep too much and something as simple as renaming a variable tanks the similarity score.
+Implementing the comparison algorithm was the easy part. The hard part was deciding what information matters. Strip out too much structure and unrelated programs start looking similar. Keep too much and something as simple as renaming a variable tanks the similarity score.
 
 ## What I learned
 

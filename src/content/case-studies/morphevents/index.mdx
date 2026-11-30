@@ -67,4 +67,4 @@ Supporting clustering and browsing meant photo processing had to stop being sync
 
 ## What I learned
 
-The insight here wasn't a better model or a faster database. It was noticing the app already had the information it needed to recognize returning attendees and was discarding it every time. Face clustering was the idea; owning the embeddings with DeepFace and pgvector was what made it possible, since you can't group faces you don't have direct access to.
+The app already had the information it needed to recognize returning attendees and was throwing it away every time. Noticing that did more than a better model or a faster database would have. Face clustering was the idea; owning the embeddings with DeepFace and pgvector was what made it possible, since you can't group faces you don't have direct access to.
