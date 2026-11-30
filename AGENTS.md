@@ -26,6 +26,8 @@ Entities and content are linked one way only: an entity can carry `relatedPosts`
 
 Each entity type has an index page (`/work`, `/projects`, `/achievements`, `/education`); `projects` and `work` also have per-item detail pages (`/projects/[id]`, `/work/[id]`) that render entity fields plus any related posts/case studies via `src/lib/relatedContent.ts` + `src/components/RelatedContent.astro`.
 
+A project that's no longer maintained gets `archived: true` instead of `draft: true`, so it keeps its page and is listed under "Archived" on `/projects`. If it continues as another project (e.g. a hackathon prototype that became a long-term build), set `supersededBy` to that project's id. This is the only entity-to-entity link and it also points one way, from old to new; `src/lib/projects.test.ts` checks it resolves.
+
 `cv` remains a separate Astro content collection generated from `cv/cv.yaml` (see below) and is not unified with `work.ts`.
 
 ### CV
