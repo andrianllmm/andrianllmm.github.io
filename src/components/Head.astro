@@ -241,17 +241,17 @@ const {
   }
 
   function setGiscusTheme() {
-    const giscus = document.querySelector(".giscus-frame");
-    if (!giscus) return;
+    const container = document.querySelector(".giscus");
+    const giscus = container?.querySelector("iframe.giscus-frame");
+    if (!giscus?.contentWindow) return;
 
     const isDark = document.documentElement.classList.contains("dark");
-    const theme = isDark
-      ? `${window.location.origin}/giscus-dark.css`
-      : `${window.location.origin}/giscus-light.css`;
+    const theme = `${container.dataset.themeBase}giscus-${isDark ? "dark" : "light"}.css`;
 
-    const url = new URL(giscus.src);
-    url.searchParams.set("theme", theme);
-    giscus.src = url.toString();
+    giscus.contentWindow.postMessage(
+      { giscus: { setConfig: { theme } } },
+      "https://giscus.app",
+    );
   }
 
   document.addEventListener("DOMContentLoaded", initTheme);
