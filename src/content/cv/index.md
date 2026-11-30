@@ -63,6 +63,18 @@ _FlyRank AI_
 
 # Projects
 
+## **[MIGO](https://github.com/sleeping-angels/migo)**
+
+_Mar 2026 – present_
+
+Incident intake system for MDRRMO Miagao that turns resident Messenger reports into structured incidents with LLM-assisted parsing and human validation.
+
+- Architected human-in-the-loop LLM intake that structures multilingual disaster reports using per-field confidence gating, with a deterministic fallback so 100% of reports reach responders even when the model fails.
+
+- Led a 5-person team through two-week Agile sprints with sprint reviews, organizing 40+ user stories into epics and parallel ownership tracks.
+
+- Built an ongoing client relationship with the MDRRMO office through recurring on-site interviews and progress reviews, using their feedback to shape and validate requirements each sprint.
+
 ## **[Grizzly](https://github.com/andrianllmm/grizzly)**
 
 _Aug 2026 – present_
@@ -86,18 +98,6 @@ University-based C2C marketplace platform modeling informal student trading beha
 - Implemented WebSocket-based messaging and notifications, keeping buyer-seller conversations tied to each listing and users updated in real time.
 
 - Developed semantic search, similar-listing recommendations, and a personalized homepage on pgvector and local embeddings.
-
-## **[Project HERMES](https://github.com/popcorn-prophets/project-hermes)**
-
-_Mar 2026 – Apr 2026_
-
-Disaster response communication system using AI-assisted chat workflows and multi-platform messaging integration.
-
-- Led a 5-person team as system architect, owning sprint planning, task allocation, and code review to ship a disaster-response coordination platform in 1 month.
-
-- Designed a hybrid AI/rule-based chatbot that classifies intent and extracts incident data from freeform reports across Messenger and Telegram, with human-reviewed validation.
-
-- Developed a responder dashboard with feed, kanban, and map views, adding Supabase Realtime for instant updates and an installable PWA with offline caching.
 
 ## **[Manobela](https://github.com/popcorn-prophets/manobela) (TrackTech Hackathon Winner)**
 

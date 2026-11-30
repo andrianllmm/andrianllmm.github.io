@@ -54,6 +54,15 @@ cv:
           - "Engineered a hybrid retrieval-augmented answer pipeline combining keyword and semantic search with source grounding and citations, validated against a labeled evaluation set to catch unsupported claims."
 
     projects:
+      - name: "[MIGO](https://github.com/sleeping-angels/migo)"
+        start_date: 2026-03
+        end_date: present
+        summary: "Incident intake system for MDRRMO Miagao that turns resident Messenger reports into structured incidents with LLM-assisted parsing and human validation."
+        highlights:
+          - "Architected human-in-the-loop LLM intake that structures multilingual disaster reports using per-field confidence gating, with a deterministic fallback so 100% of reports reach responders even when the model fails."
+          - "Led a 5-person team through two-week Agile sprints with sprint reviews, organizing 40+ user stories into epics and parallel ownership tracks."
+          - "Built an ongoing client relationship with the MDRRMO office through recurring on-site interviews and progress reviews, using their feedback to shape and validate requirements each sprint."
+
       - name: "[Grizzly](https://github.com/andrianllmm/grizzly)"
         start_date: 2026-08
         end_date: present
@@ -71,15 +80,6 @@ cv:
           - "Led a team through a 3-month Agile cycle to ship a full-stack C2C marketplace with a modular monolith architecture."
           - "Implemented WebSocket-based messaging and notifications, keeping buyer-seller conversations tied to each listing and users updated in real time."
           - "Developed semantic search, similar-listing recommendations, and a personalized homepage on pgvector and local embeddings."
-
-      - name: "[Project HERMES](https://github.com/popcorn-prophets/project-hermes)"
-        start_date: 2026-03
-        end_date: 2026-04
-        summary: "Disaster response communication system using AI-assisted chat workflows and multi-platform messaging integration."
-        highlights:
-          - "Led a 5-person team as system architect, owning sprint planning, task allocation, and code review to ship a disaster-response coordination platform in 1 month."
-          - "Designed a hybrid AI/rule-based chatbot that classifies intent and extracts incident data from freeform reports across Messenger and Telegram, with human-reviewed validation."
-          - "Developed a responder dashboard with feed, kanban, and map views, adding Supabase Realtime for instant updates and an installable PWA with offline caching."
 
       - name: "[Manobela](https://github.com/popcorn-prophets/manobela) (TrackTech Hackathon Winner)"
         start_date: 2025-12
