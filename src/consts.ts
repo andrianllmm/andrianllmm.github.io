@@ -2,7 +2,8 @@ import type { Metadata, Site, Socials } from "@types";
 
 export const SITE: Site = {
   TITLE: "Andrian Lloyd Maagma",
-  DESCRIPTION: "This is Andrian Lloyd Maagma's personal website.",
+  DESCRIPTION:
+    "Andrian Lloyd Maagma is an AI/ML engineer from the Philippines who builds software with machine learning.",
   EMAIL: "maagmaandrian@gmail.com",
   NUM_TAGS_ON_HOMEPAGE: 10,
 };
@@ -56,7 +57,8 @@ export const PINNED_EDUCATION = [
 
 export const HOME: Metadata = {
   TITLE: "AI/ML Engineer",
-  DESCRIPTION: "This is Andrian Lloyd Maagma's portfolio.",
+  DESCRIPTION:
+    "I'm Andrian, an AI/ML engineer studying CS at UP Visayas. I build software that puts machine learning to work for real people, especially in the Philippines.",
 };
 
 export const POSTS: Metadata = {
