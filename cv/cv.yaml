@@ -1,6 +1,6 @@
 cv:
   name: Andrian Lloyd Maagma
-  location: Aklan, Philippines
+  location: Philippines
   phone: "+639983911727"
   email: maagmaandrian@gmail.com
   website: https://andrianllmm.dev
@@ -25,7 +25,6 @@ cv:
         location: Iloilo, Philippines
         highlights:
           - "Cumulative GWA: 1.15/1.00 (President's Lister)"
-          - "Relevant Coursework: Software Engineering, Web Programming, Database Systems"
 
     experience:
       - company: "[sentimo](https://sentimo.site)"
@@ -33,8 +32,7 @@ cv:
         start_date: 2026-08
         end_date: present
         highlights:
-          - "Co-founded an accounting startup for Filipino micro businesses, winning Region 6 champion at the Philippine Startup Challenge XI and representing the region at nationals."
-          - "Built a Taglish/English AI assistant that drafts balanced double-entry records from text, receipt photos, and voice notes, posting only after owner confirmation."
+          - "Designed a Taglish bookkeeping assistant whose LLM only drafts entries from text, receipts, and voice notes, leaving posting to fixed accounting rules after owner confirmation."
           - "Fine-tuned FunctionGemma 270M with LoRA on 1,120 synthetic Taglish examples into an on-device model that drafts entries offline on budget phones."
 
       - company: MorpheLabs
@@ -42,26 +40,26 @@ cv:
         start_date: 2026-06
         end_date: 2026-08
         highlights:
-          - "Replaced a real estate manual booking form with an AI voice agent and n8n automation, handling conflict checks, calendar sync, and rescheduling for every booking."
-          - "Redesigned an event photo platform's matching pipeline from one-time selfie lookups to persistent face clustering, moving recognition in-house (DeepFace, pgvector) for 1,000+ attendees."
+          - "Replaced a real estate team's manual booking form with an AI voice agent and n8n workflows that check conflicts, sync calendars, and send reminders, removing staff follow-up."
+          - "Moved face recognition from AWS Rekognition to in-house ArcFace embeddings in pgvector, enabling face clustering so 1,000+ attendees find photos without re-uploading selfies."
 
       - company: FlyRank AI
         position: Backend AI Engineer
         start_date: 2026-06
         end_date: 2026-08
         highlights:
-          - "Built a usage metering and billing engine with idempotent event recording and Stripe webhook sync, eliminating duplicate charges under request retries."
-          - "Engineered a hybrid retrieval-augmented answer pipeline combining keyword and semantic search with source grounding and citations, validated against a labeled evaluation set to catch unsupported claims."
+          - "Built an LLM usage metering and billing engine with quota enforcement, idempotent event recording, and Stripe webhook sync, preventing duplicate charges on retries."
+          - "Developed a hybrid RAG pipeline (keyword + semantic retrieval) with source citations, validated against a labeled evaluation set to catch unsupported claims."
 
     projects:
       - name: "[MIGO](https://github.com/sleeping-angels/migo)"
         start_date: 2026-03
         end_date: present
-        summary: "Incident intake system for MDRRMO Miagao that turns resident Messenger reports into structured incidents with LLM-assisted parsing and human validation."
+        summary: "Incident intake system turning residents' Messenger reports into structured incidents for MDRRMO Miagao."
         highlights:
-          - "Architected human-in-the-loop LLM intake that structures multilingual disaster reports using per-field confidence gating, with a deterministic fallback so 100% of reports reach responders even when the model fails."
-          - "Led a 5-person team through two-week Agile sprints with sprint reviews, organizing 40+ user stories into epics and parallel ownership tracks."
-          - "Built an ongoing client relationship with the MDRRMO office through recurring on-site interviews and progress reviews, using their feedback to shape and validate requirements each sprint."
+          - "Designed LLM parsing of multilingual reports that fills only high-confidence fields and works without the model."
+          - "Led a 5-person team in two-week Agile sprints, organizing 40+ user stories into epics and parallel tracks."
+          - "Held recurring on-site interviews and reviews with MDRRMO, validating requirements with them each sprint."
 
       - name: "[LUNOP](https://github.com/andrianllmm/lunop) (PJDSC 2026)"
         start_date: 2026-09
@@ -72,41 +70,48 @@ cv:
           - "Backtested on held-out storms against seasonal baselines after tree models failed to beat a naive last-week forecast."
           - "Turned forecasts into ranked barangay priorities and dated actions, refreshed daily via a GitHub Actions job."
 
-      - name: "[Grizzly](https://github.com/andrianllmm/grizzly)"
-        start_date: 2026-08
-        end_date: present
-        summary: "Programming language for tabular data transformation, built from scratch in Rust as an alternative to pandas."
-        highlights:
-          - "Built a dependency-free interpreter in Rust, from scanner and recursive descent parser to tree-walking evaluator."
-          - "Designed row-context semantics and pipe syntax so data pipelines read in execution order, with 20+ built-in verbs for filtering, grouping, joins, and CSV I/O."
-          - "Shipped a WebAssembly browser playground, a Jupyter kernel, and a VS Code extension for the language."
-
-      - name: "[Iskommerce](https://github.com/andrianllmm/iskommerce)"
-        start_date: 2026-03
-        end_date: 2026-05
-        summary: "University-based C2C marketplace platform modeling informal student trading behavior in a structured system."
-        highlights:
-          - "Led a team through a 3-month Agile cycle to ship a full-stack C2C marketplace with a modular monolith architecture."
-          - "Implemented WebSocket-based messaging and notifications, keeping buyer-seller conversations tied to each listing and users updated in real time."
-          - "Developed semantic search, similar-listing recommendations, and a personalized homepage on pgvector and local embeddings."
-
       - name: "[Manobela](https://github.com/popcorn-prophets/manobela) (TrackTech Hackathon Winner)"
         start_date: 2025-12
         end_date: 2026-02
         summary: "Driver monitoring system using real-time computer vision for in-vehicle safety."
         highlights:
-          - "Led a 5-person team to deliver a deployed driver-monitoring system in a 3-week hackathon sprint, winning 1st place among 8 teams at TrackTech Hackathon 2026."
-          - "Built a real-time computer vision pipeline (MediaPipe, YOLOv8, OpenCV, ONNX Runtime) detecting drowsiness, distraction, and phone use via eye-aspect-ratio, PERCLOS, and gaze-tracking models."
-          - "Designed a WebRTC streaming architecture that offloads inference to the backend, keeping the mobile app lightweight for real-time alerts."
+          - "Delivered a deployed driver-monitoring app in a 3-week hackathon sprint as team lead, winning 1st place."
+          - "Built a real-time CV pipeline (MediaPipe, YOLOv8, OpenCV, ONNX Runtime) detecting drowsiness, distraction, and phone use, with calibration and debouncing to cut false alerts."
+          - "Designed a WebRTC streaming architecture that offloads inference to the backend, keeping the mobile app lightweight."
 
-      - name: "[Aklish](https://github.com/andrianllmm/aklish)"
-        start_date: 2025-01
-        end_date: 2025-07
-        summary: "Crowdsourced Aklanon-English translation platform with NLP tools for an underserved Philippine language."
+      - name: "[Iskommerce](https://github.com/andrianllmm/iskommerce)"
+        start_date: 2026-03
+        end_date: 2026-05
+        summary: "C2C marketplace for UP Visayas students, replacing scattered Facebook selling posts with structured listings."
         highlights:
-          - "Encoded 5,000+ dictionary entries from a printed source into a crowdsourced Aklanon-English dictionary."
-          - "Implemented a spellchecker combining SymSpellPy, LemmInflect, and a custom-built Aklanon stemmer (AklStemmer) to catch inflected-word errors in both languages."
-          - "Conducted user testing with 100+ native speakers and iterated on UX improvements based on their feedback."
+          - "Built semantic search, similar-item recommendations, and a personalized feed on MiniLM embeddings and pgvector."
+          - "Designed a modular monolith architecture for the full-stack app, shipped in a 3-month Agile cycle."
+          - "Implemented real-time WebSocket messaging and notifications, with buyer-seller chats tied to each listing."
+
+      - name: "[Grizzly](https://github.com/andrianllmm/grizzly)"
+        start_date: 2026-08
+        end_date: present
+        summary: "Programming language for tabular data transformation, built from scratch in Rust as an alternative to pandas."
+        highlights:
+          - "Wrote a dependency-free interpreter in Rust, from scanner and recursive descent parser to tree-walking evaluator."
+          - "Shipped a WebAssembly browser playground, a Jupyter kernel, and a VS Code extension for the language."
+
+    awards:
+      - name: Philippine Startup Challenge XI (DICT Region VI)
+        date: 2026-10
+        summary: "Regional Champion and National Qualifier — co-founded sentimo, an AI accounting app for Filipino micro businesses."
+
+      - name: Hack Iloilo 2026 (Iloilo Provincial Government)
+        date: 2026-10
+        summary: "Champion — built capacity planning with SMS booking for a provincial rice processing complex."
+
+      - name: Hack4Gov National CTF (DICT & CERT-PH)
+        date: 2026-10
+        summary: "1st Runner-Up (Team) in 2025 and 2026, and 2nd Runner-Up (Individual) in 2025, specializing in web security."
+
+      - name: RELX REPH AI Summit 2026 Hackathon
+        date: 2026-10
+        summary: "1st Runner-Up — built an AI churn-risk tool for customer success teams in a 5-hour sprint."
 
     "Volunteer Experience":
       - company: UPV Data Science Society
@@ -120,70 +125,37 @@ cv:
       - company: UP Data Science Society
         position: Web Developer (Branding & Creative)
         start_date: 2026-01
-        end_date: 2026-05
+        end_date: present
         highlights:
-          - "Co-planned and built the organization's website from initial development through launch, shipping the branding and creative team's first production site."
-          - "Developed a Spotify Wrapped-style personal-data visualization site featured by the organization, reaching 1,000+ viewers."
+          - "Audited the organization's website for accessibility, UI, and content consistency while contributing to its development."
+          - "Created a Spotify Wrapped-style data visualization site featured by the organization, reaching 1,000+ viewers."
 
       - company: Pagbutlak — Student Publication, College of Arts and Sciences
         position: Lead Web Developer
         start_date: 2025-09
-        end_date: 2026-05
+        end_date: present
         highlights:
-          - "Architected a CMS with authentication, role-based access control, and media uploads, replacing WordPress for 50+ editorial users."
-          - "Built a migration pipeline that moved 300+ legacy articles from WordPress into the new architecture."
-
-      - company: Komsai.Org — Computer Science Student Organization
-        position: Web Developer
-        start_date: 2024-09
-        end_date: 2025-09
-        highlights:
-          - "Rebuilt the organization's website from a legacy implementation to a modern web stack."
-          - "Restructured content organization across the site, reducing update overhead for 10+ maintainers."
-
-    awards:
-      - name: Philippine Startup Challenge XI (DICT Region VI)
-        date: 2026-10
-        summary: "Regional Champion and National Qualifier — co-founded sentimo, an AI accounting app for Filipino micro businesses, and pitched a working web and mobile prototype."
-
-      - name: Hack Iloilo 2026 (Iloilo Provincial Government)
-        date: 2026-10
-        summary: "Champion — led a 5-person team to build a capacity planning platform with SMS booking for a provincial rice processing complex, out of 10 finalist teams."
-
-      - name: Hack4Gov National CTF 2026 (DICT & CERT-PH)
-        date: 2026-10
-        summary: "1st Runner-Up (Team) — national cybersecurity competition, specialized in web security."
-
-      - name: RELX REPH AI Summit 2026 Hackathon
-        date: 2026-10
-        summary: "1st Runner-Up — led a 3-person team to build an AI churn-risk tool for customer success teams in a 5-hour sprint."
-
-      - name: Quantum Computing and Cybersecurity Hackathon 2026 (QCSP)
-        date: 2026-06
-        summary: "1st Place — Philippines' first quantum-themed cybersecurity hackathon, specialized in Classical-Quantum challenges."
-
-      - name: Hack4Gov National CTF 2025 (DICT & CERT-PH)
-        date: 2025-10
-        summary: "1st Runner-Up (Team) and 2nd Runner-Up (Individual) — national cybersecurity competition, specialized in web security."
+          - "Architected a CMS with auth, RBAC, and media uploads, replacing WordPress for 50+ editorial users."
+          - "Migrated 300+ legacy articles from WordPress into the new CMS through a custom pipeline."
 
     skills:
-      - label: Programming Languages
-        details: "Python, TypeScript, JavaScript, Java, Rust, R"
-
       - label: AI / ML
-        details: "PyTorch, TensorFlow, Scikit-learn, Pandas, LangChain, LangGraph, RAG pipelines, vector databases (pgvector), LLM evaluation"
+        details: "PyTorch, TensorFlow, Hugging Face (LoRA), Scikit-learn, statsmodels, Pandas, OpenCV, MediaPipe, YOLO"
 
-      - label: Frontend
-        details: "React, Next.js, React Native, Expo, Astro, TailwindCSS"
+      - label: LLM Applications
+        details: "LangChain, LangGraph, Vercel AI SDK, RAG pipelines, embeddings, vector databases"
+
+      - label: Languages
+        details: "Python, TypeScript, JavaScript, SQL, Rust, Java, R"
 
       - label: Backend
-        details: "FastAPI, Django, Express.js, NestJS"
+        details: "FastAPI, Django, NestJS, Express.js, WebSockets, WebRTC"
 
-      - label: Databases
-        details: "PostgreSQL, Supabase, Firebase"
+      - label: Frontend
+        details: "React, Next.js, React Native, Expo, TailwindCSS"
 
-      - label: Tools
-        details: "n8n, Git, Docker, AWS, CI/CD, Stripe, Vercel, Render, Railway"
+      - label: Data & Infra
+        details: "PostgreSQL (PostGIS), Redis, Supabase, Firebase, Docker, AWS, GitHub Actions, Vercel, n8n, Stripe"
 
 design:
   theme: sb2nov
@@ -200,19 +172,36 @@ design:
   typography:
     font_size:
       name: 24pt
+      connections: 9pt
   links:
     underline: false
     show_external_link_icon: true
   header:
     connections:
       phone_number_format: international
-      space_between_connections: 0.25cm
+      show_icons: true
+      display_urls_instead_of_usernames: false
+      separator: ""
+      space_between_connections: 0.35cm
 
 locale:
   language: english
+  month_abbreviations:
+    - Jan
+    - Feb
+    - Mar
+    - Apr
+    - May
+    - Jun
+    - Jul
+    - Aug
+    - Sep
+    - Oct
+    - Nov
+    - Dec
 
 settings:
-  current_date: "2026-06-01"
+  current_date: "2026-11-30"
   render_command:
     output_folder: output
     pdf_path: ../public/cv.pdf
