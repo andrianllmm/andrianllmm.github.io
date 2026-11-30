@@ -30,7 +30,7 @@ export const PINNED_PROJECTS = [
   "manobela",
   "project-hermes",
   "iskommerce",
-  "miago",
+  "grizzly",
 ];
 
 export const PINNED_ACHIEVEMENTS = [

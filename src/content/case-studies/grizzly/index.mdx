@@ -1,0 +1,84 @@
+---
+title: "Building a programming language as an alternative to pandas"
+description: "Grizzly is a programming language for transforming tabular data, built from scratch in Rust so data pipelines read like the steps they perform."
+date: "2026-11"
+---
+
+<a href="https://grizzly.andrianllmm.dev" target="_blank">
+  Grizzly
+</a>
+is a small programming language for transforming tabular data. I built it from
+scratch in Rust with
+<a href="https://github.com/jtmedalla" target="_blank">
+  Julian Medalla
+</a>
+, who co-designed the language with me.
+
+## Why we built it
+
+Most of the data work I've done goes through <a href="https://pandas.pydata.org" target="_blank">pandas</a>, and it gets the job done. But pandas is a library squeezed into Python's syntax, and it shows. Here's a simple filter:
+
+```python
+staff[(staff.salary > 50000) & (staff.dept != "ops")]
+```
+
+You need `&` instead of `and`, parentheses around each condition so the precedence works out, and the table name repeated for every column. None of that is about the data. It's about how pandas fits into Python.
+
+Here's the same thing in Grizzly:
+
+```griz
+staff
+  |> filter(salary > 50000)
+  |> filter(dept != "ops");
+```
+
+So we asked what data transformation would look like if it had a language of its own instead of a library inside someone else's.
+
+## How it turned out
+
+In Grizzly, tables are values and transformations are plain functions chained with pipes. A grouped report reads top to bottom in the order it runs:
+
+```griz
+employees
+  |> filter(salary > 40000)
+  |> group_by(dept)
+  |> summarize(total: sum(salary))
+  |> sort(total, desc);
+```
+
+It covers what you'd reach for in pandas: filtering, sorting, deriving columns, grouping, joins, and reading and writing CSV.
+
+You can run it as a CLI, in the browser through a WebAssembly <a href="https://grizzly.andrianllmm.dev/playground/" target="_blank">playground</a>, or in Jupyter, where pandas users already work.
+
+## How we built it
+
+Everything is hand-written with no dependencies, including the CSV parser. A program goes through the usual stages of an interpreter:
+
+```mermaid
+---
+config:
+    look: handDrawn
+---
+
+flowchart LR
+    SRC([pipeline.griz]) --> SCAN[Scanner] --> |tokens| PARSE[Recursive descent parser]
+    PARSE --> |syntax tree| EVAL[Tree-walking evaluator] --> OUT([Result table])
+
+    style SRC fill:#1f2020
+```
+
+Parsing wasn't the hard part. The semantics were.
+
+In `filter(salary > 50000)`, `salary` isn't a variable but a column, and the condition has to run once per row. A normal function call would evaluate it once and fail.
+
+pandas solves this with vectorization: `staff.salary` is a whole column, so `>` compares every value at once. That's also why it needs `&`.
+
+We went the other way. Inside a table verb, each column is a plain value for the current row, so operators only ever work on single values and `and` always means `and`.
+
+To support this, each built-in declares what kind of argument it takes: a value, a row expression, or a column name. One call path handles them all, so no verb parses its own arguments.
+
+## What I learned
+
+Building a language means every choice in one layer shows up in another. Row context made the syntax cleaner, but it also means Grizzly evaluates rows one at a time. pandas runs vectorized code underneath, so it's much faster on real datasets.
+
+So Grizzly is an alternative in how you write transformations, not how fast they run. I'm fine with that, and I understand pandas a lot better now that I've had to make the same decisions.

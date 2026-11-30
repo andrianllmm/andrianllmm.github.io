@@ -86,6 +86,17 @@ export const projects: Project[] = [
     relatedPosts: ["komsaihack25-reflections"],
   },
   {
+    id: "grizzly",
+    title: "Grizzly",
+    description: "A small pipe-based language for transforming tabular data",
+    startDate: "2026-08",
+    demoURL: "https://grizzly.andrianllmm.dev",
+    repoURL: "https://github.com/andrianllmm/grizzly",
+    skills: ["rust"],
+    image: "/images/projects/grizzly/preview.png",
+    relatedCaseStudies: ["grizzly"],
+  },
+  {
     id: "iskommerce",
     title: "Iskommerce",
     description: "A closed-campus C2C ecommerce marketplace for UPV students",
