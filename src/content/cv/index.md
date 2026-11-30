@@ -63,6 +63,18 @@ _FlyRank AI_
 
 # Projects
 
+## **[Grizzly](https://github.com/andrianllmm/grizzly)**
+
+_Aug 2026 – present_
+
+Programming language for tabular data transformation, built from scratch in Rust as an alternative to pandas.
+
+- Built a dependency-free interpreter in Rust, from scanner and recursive descent parser to tree-walking evaluator.
+
+- Designed row-context semantics and pipe syntax so data pipelines read in execution order, with 20+ built-in verbs for filtering, grouping, joins, and CSV I/O.
+
+- Shipped a WebAssembly browser playground, a Jupyter kernel, and a VS Code extension for the language.
+
 ## **[Iskommerce](https://github.com/andrianllmm/iskommerce)**
 
 _Mar 2026 – May 2026_
@@ -199,7 +211,7 @@ _Oct 2025_
 
 # Skills
 
-**Programming Languages:** Python, TypeScript, JavaScript, Java, R
+**Programming Languages:** Python, TypeScript, JavaScript, Java, Rust, R
 
 **AI / ML:** PyTorch, TensorFlow, Scikit-learn, Pandas, LangChain, LangGraph, RAG pipelines, vector databases (pgvector), LLM evaluation
 

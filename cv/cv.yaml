@@ -54,6 +54,15 @@ cv:
           - "Engineered a hybrid retrieval-augmented answer pipeline combining keyword and semantic search with source grounding and citations, validated against a labeled evaluation set to catch unsupported claims."
 
     projects:
+      - name: "[Grizzly](https://github.com/andrianllmm/grizzly)"
+        start_date: 2026-08
+        end_date: present
+        summary: "Programming language for tabular data transformation, built from scratch in Rust as an alternative to pandas."
+        highlights:
+          - "Built a dependency-free interpreter in Rust, from scanner and recursive descent parser to tree-walking evaluator."
+          - "Designed row-context semantics and pipe syntax so data pipelines read in execution order, with 20+ built-in verbs for filtering, grouping, joins, and CSV I/O."
+          - "Shipped a WebAssembly browser playground, a Jupyter kernel, and a VS Code extension for the language."
+
       - name: "[Iskommerce](https://github.com/andrianllmm/iskommerce)"
         start_date: 2026-03
         end_date: 2026-05
@@ -154,7 +163,7 @@ cv:
 
     skills:
       - label: Programming Languages
-        details: "Python, TypeScript, JavaScript, Java, R"
+        details: "Python, TypeScript, JavaScript, Java, Rust, R"
 
       - label: AI / ML
         details: "PyTorch, TensorFlow, Scikit-learn, Pandas, LangChain, LangGraph, RAG pipelines, vector databases (pgvector), LLM evaluation"
