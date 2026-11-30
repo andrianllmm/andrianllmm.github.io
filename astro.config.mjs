@@ -13,6 +13,7 @@ export default defineConfig({
   redirects: {
     "/resume": "/cv",
     "/resume.pdf": "/cv.pdf",
+    "/case-studies/project-hermes": "/case-studies/migo",
   },
   integrations: [
     sitemap(),
