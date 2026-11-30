@@ -13,6 +13,10 @@ export type Project = {
   relatedCaseStudies?: string[];
   relatedPosts?: string[];
   draft?: boolean;
+  /** No longer maintained. Still listed and has a page, under "Archived". */
+  archived?: boolean;
+  /** Id of the project this one continues as. Only set on archived projects. */
+  supersededBy?: string;
 };
 
 export const projects: Project[] = [
