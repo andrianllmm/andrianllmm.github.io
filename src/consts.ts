@@ -48,6 +48,8 @@ export const PINNED_CASE_STUDIES = [
   "morphevents",
 ];
 
+export const MAINTAINED_PROJECTS = ["renux", "uniglyphs"];
+
 export const PINNED_EDUCATION = [
   "upv-bscs",
   "datacamp-ml-engineer",

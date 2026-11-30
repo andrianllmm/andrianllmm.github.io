@@ -1,0 +1,82 @@
+---
+import { Icon } from "astro-icon/components";
+import { projects as allProjects } from "@data/projects";
+
+type Props = {
+  /** Project ids from src/data/projects.ts whose repo I maintain */
+  projectIds: string[];
+};
+
+const { projectIds } = Astro.props;
+
+const token = import.meta.env.GITHUB_TOKEN;
+
+async function fetchStars(repoURL: string): Promise<number | undefined> {
+  const slug = repoURL.match(/github\.com\/([^/]+\/[^/#?]+)/)?.[1];
+  if (!slug) return undefined;
+  try {
+    const res = await fetch(`https://api.github.com/repos/${slug}`, {
+      headers: token ? { Authorization: `bearer ${token}` } : {},
+    });
+    if (!res.ok) {
+      console.warn(`MaintainedRepos: ${slug} fetch failed (${res.status})`);
+      return undefined;
+    }
+    const json = await res.json();
+    return typeof json.stargazers_count === "number"
+      ? json.stargazers_count
+      : undefined;
+  } catch (err) {
+    console.warn(`MaintainedRepos: ${slug} fetch failed`, err);
+    return undefined;
+  }
+}
+
+const repos = await Promise.all(
+  projectIds
+    .map((id) => allProjects.find((p) => p.id === id && !p.draft))
+    .filter((p) => p?.repoURL)
+    .map(async (project) => ({
+      project: project!,
+      stars: await fetchStars(project!.repoURL!),
+    })),
+);
+---
+
+{
+  repos.length > 0 && (
+    <ul class="not-prose grid grid-cols-1 gap-2 sm:grid-cols-2">
+      {repos.map(({ project, stars }) => (
+        <li>
+          <a
+            href={`/projects/${project.id}`}
+            class:list={[
+              "not-prose flex items-center justify-between gap-3 rounded-lg px-3 py-2",
+              "hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground transition-all duration-300 ease-in-out",
+              "!no-underline",
+            ]}
+          >
+            <span class="flex min-w-0 items-center gap-2">
+              <Icon
+                name="lucide:github"
+                class="size-4 shrink-0"
+                aria-hidden="true"
+              />
+              <span class="truncate font-semibold">{project.title}</span>
+              <span class="text-muted-foreground text-xs">Maintainer</span>
+            </span>
+            {stars !== undefined && (
+              <span class="flex shrink-0 items-center gap-1 text-sm font-semibold">
+                <Icon name="lucide:star" class="size-4" aria-hidden="true" />
+                {stars}
+                <span class="text-muted-foreground font-normal">
+                  {stars === 1 ? "star" : "stars"}
+                </span>
+              </span>
+            )}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
