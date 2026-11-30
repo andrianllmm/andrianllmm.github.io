@@ -199,7 +199,7 @@ export const projects: Project[] = [
     repoURL: "https://github.com/sleeping-angels/migo",
     skills: ["nestjs", "react", "typescript", "postgresql", "tailwind"],
     image: "/images/projects/migo/preview.jpg",
-    relatedCaseStudies: ["project-hermes"],
+    relatedCaseStudies: ["migo"],
   },
   {
     id: "project-hermes",
@@ -212,7 +212,7 @@ export const projects: Project[] = [
     repoURL: "https://github.com/popcorn-prophets/project-hermes",
     skills: ["typescript", "nextjs", "postgresql", "supabase"],
     image: "/images/projects/project-hermes/preview.gif",
-    relatedCaseStudies: ["project-hermes"],
+    relatedCaseStudies: ["migo"],
     relatedPosts: ["komsaihack26-reflections"],
     archived: true,
     supersededBy: "migo",
