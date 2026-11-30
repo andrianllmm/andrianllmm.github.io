@@ -14,7 +14,7 @@ During my internship at [MorpheLabs](/work/morphelabs), I worked on a real estat
 
 That's fine at a handful of bookings a week, but it breaks down once viewings overlap or staff can't keep up. The bottleneck was never interest in the properties. It was everything between someone expressing interest and a viewing landing on a calendar without conflicting with another one.
 
-My job was to remove that: let people book, reschedule, or cancel a viewing by talking to an AI voice agent, with the scheduling workflow behind it running automatically and correctly, no double-booking.
+My job was to remove that. People should be able to book, reschedule, or cancel a viewing by talking to an AI voice agent, with the scheduling workflow behind it running automatically and correctly without double-booking.
 
 ## Why a form was the wrong interface for this
 
@@ -26,7 +26,7 @@ But the conversational front end is only half the problem. What happens after th
 
 <Image src={preview} alt="A preview of the website" data-zoomable />
 
-The voice agent doesn't touch booking data directly. It only handles the conversation: figuring out whether someone wants to schedule, reschedule, or cancel, and pulling out the property, date, and time from however they phrase it. It then hands off a structured request to an automation layer built in n8n, where the scheduling logic actually lives.
+The voice agent doesn't touch booking data directly. It only handles the conversation: figuring out whether someone wants to schedule, reschedule, or cancel, and pulling out the property, date, and time from however they phrase it. It then hands off a structured request to an automation layer built in n8n, where the scheduling logic lives.
 
 ### Turning a request into a confirmed booking
 
@@ -52,10 +52,10 @@ This one runs every 15 minutes, checking for bookings coming up in roughly three
 
 ## What this changed
 
-Booking a viewing no longer depends on a staff member reading a form and manually checking a calendar. The conflict check that used to happen in someone's head now happens before a slot is even offered back, so a confirmed booking is actually free. It also cut no-shows, since reminders now go out automatically instead of depending on someone remembering.
+Booking a viewing no longer depends on a staff member reading a form and manually checking a calendar. The conflict check that used to happen in someone's head now happens before a slot is even offered back, so a confirmed booking is free. It also cut no-shows, since reminders now go out automatically instead of depending on someone remembering.
 
 ## What I learned
 
-The hard part was never getting the voice agent to sound natural, conversational AI is good at that out of the box. It was treating the agent as an input to a workflow rather than the workflow itself. Once the agent decides what someone wants, that decision has to survive a conflict check, a calendar sync, and a notification without silently going wrong. I spent most of my time on the boring parts: validation, availability checks, making sure every branch confirmed the same way it wrote.
+Getting the voice agent to sound natural was easy, since conversational AI does that out of the box. The hard part was treating the agent as an input to a workflow rather than the workflow itself. Once the agent decides what someone wants, that decision has to survive a conflict check, a calendar sync, and a notification without silently going wrong. I spent most of my time on the boring parts: validation, availability checks, making sure every branch confirmed the same way it wrote.
 
-That part doesn't show up in a demo, but it's what decides whether the automation is actually trustworthy enough to replace a human doing the job.
+That part doesn't show up in a demo, but it decides whether the automation can be trusted to replace the person doing the job.
