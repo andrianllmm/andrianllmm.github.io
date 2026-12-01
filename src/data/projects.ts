@@ -149,7 +149,7 @@ export const projects: Project[] = [
       "Leptospirosis surge forecasting and response planning after floods",
     startDate: "2026-09",
     endDate: "2026-11",
-    demoURL: "https://lunop.vercel.app",
+    demoURL: "https://lunop.andrianllmm.dev",
     repoURL: "https://github.com/andrianllmm/lunop",
     skills: [
       "python",
