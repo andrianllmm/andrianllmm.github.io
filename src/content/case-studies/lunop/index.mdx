@@ -7,8 +7,8 @@ date: "2026-10-24"
 import { Image } from "astro:assets";
 import overviewImg from "./screenshots/overview.png";
 import priorityImg from "./screenshots/priority.png";
-import reportImg from "./screenshots/report.png";
-import replayImg from "./screenshots/replay.png";
+import depthVideo from "./screenshots/depth.mp4";
+import replayVideo from "./screenshots/replay.mp4";
 
 LUNOP (Leptospirosis Upsurge Nowcasting & Outbreak Prevention) is a decision-support tool for the Iloilo City Health Office. After heavy rain, it estimates how many leptospirosis cases to expect, which barangays to reach first, and what to do on which day. Lunop is Hiligaynon for "flood."
 
@@ -48,20 +48,30 @@ Rules based on health guidelines turn the alert and the days since the rain peak
 
 Residents and health workers can report flood depth and whether they waded, from a phone and without logging in. One report only raises a barangay's score. Three reports from different devices within 24 hours start the 72-hour countdown for preventive medicine, though once the alert is already Elevated, a single knee-deep report is enough. Spots that flood in storm after storm go on a list for the city's drainage work.
 
-<Image
-  src={reportImg}
-  alt="Mobile flood report form with a body diagram for picking water depth"
+<video
+  src={depthVideo}
+  aria-label="Flood report depth picker with water rising up a body figure from the ankle to the chest"
   class="mx-auto w-full max-w-xs"
+  autoplay
+  loop
+  muted
+  playsinline
+  preload="metadata"
 />
 
 ### Storm replay
 
 Health officers can replay past Iloilo storms and compare the forecast with what actually happened, including one storm where it missed.
 
-<Image
-  src={replayImg}
-  alt="Replay of an August 2011 storm with daily rain by barangay and dated actions"
+<video
+  src={replayVideo}
+  aria-label="Replay of an August 2011 storm, stepping through daily rain by barangay and the dated actions"
   class="w-full"
+  autoplay
+  loop
+  muted
+  playsinline
+  preload="metadata"
 />
 
 ## How we built it
