@@ -40,6 +40,8 @@ export const projects: Project[] = [
     ],
     image: "/images/projects/aklish/preview.png",
     relatedCaseStudies: ["aklish"],
+    archived: true,
+    supersededBy: "kulasisi",
   },
   {
     id: "aklstemmer",
@@ -63,6 +65,7 @@ export const projects: Project[] = [
     skills: ["python", "fastapi", "typescript", "react"],
     image: "/images/projects/astra/preview.png",
     relatedCaseStudies: ["astra"],
+    archived: true,
   },
   {
     id: "backlogs",
@@ -75,6 +78,7 @@ export const projects: Project[] = [
     repoURL: "https://github.com/andrianllmm/backlogs",
     image: "/images/projects/backlogs/preview.gif",
     relatedCaseStudies: ["backlogs"],
+    archived: true,
   },
   {
     id: "ehalalan",
@@ -311,5 +315,6 @@ export const projects: Project[] = [
     repoURL: "https://github.com/andrianllmm/zipzap",
     image: "/images/projects/zipzap/preview.png",
     relatedCaseStudies: ["zipzap"],
+    archived: true,
   },
 ];
