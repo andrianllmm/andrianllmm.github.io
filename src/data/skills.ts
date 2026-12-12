@@ -30,6 +30,8 @@ export const skills = {
   sklearn: { name: "Scikit-learn", icon: "simple-icons:scikitlearn" },
   tensorflow: { name: "TensorFlow", icon: "simple-icons:tensorflow" },
   pytorch: { name: "PyTorch", icon: "simple-icons:pytorch" },
+  llms: { name: "LLMs" },
+  system1Models: { name: "System 1 Models" },
   langchain: { name: "LangChain", icon: "simple-icons:langchain" },
   langgraph: { name: "LangGraph", icon: "simple-icons:langgraph" },
   huggingface: { name: "Hugging Face", icon: "simple-icons:huggingface" },
@@ -75,7 +77,13 @@ export const skillGroups = {
     "yolo",
   ],
 
-  "LLM Applications": ["langchain", "langgraph", "vercelAiSdk"],
+  "LLM Applications": [
+    "llms",
+    "system1Models",
+    "langchain",
+    "langgraph",
+    "vercelAiSdk",
+  ],
 
   Languages: ["python", "typescript", "javascript", "rust", "java", "r"],
 
