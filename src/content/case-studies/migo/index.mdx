@@ -1,7 +1,7 @@
 ---
 title: "Integrating AI into critical systems without making it critical"
-description: "MIGO turns disaster reports sent through Messenger into structured incidents for MDRRMO Miagao, using AI only where it's sure and never as something the system depends on."
-date: "2026-11-30"
+description: "MIGO turns Messenger disaster reports into structured incidents for MDRRMO Miagao, using AI only where it's sure and never depending on it."
+date: "2026-12-12"
 ---
 
 [MIGO](https://migoph.pages.dev) (Miagao Incident Gateway for Operations) is an incident intake system for the Municipal Disaster Risk Reduction and Management Office (MDRRMO) of Miagao, Iloilo.
@@ -41,18 +41,36 @@ So that became the rule for the AI: it can save people time, but it never decide
 
 ## How it turned out
 
-A resident's first message becomes a report right away, so it reaches responders even if they stop replying. MIGO reads what it can from that message, then asks only for what's missing.
+A resident's first message becomes a report right away, so it reaches responders even if they stop replying. MIGO reads what it can from that message, then asks only for what's missing. Before the report goes through, the resident sees a summary they can confirm, edit, or cancel, and they get a message each time its status changes.
 
-Responders get a live feed, a map, and a queue of reports that need attention. Each report shows the resident's own words next to what MIGO extracted, so responders can compare, fix, and move it along.
+Not every message is a report. Questions about the office get answered from its own info, and "how's my report?" gets the report's status. Anything unclear is treated as an incident, so an emergency never waits on the bot figuring out what it is.
+
+Residents aren't asked how serious it is. MIGO sets severity from simple rules, like the incident type and whether anyone's hurt, and it only ever goes up. Until a responder confirms it, the badge stays marked as an estimate.
+
+Responders get a live feed, a board, a map, and a queue of reports that need attention, with a chime when new ones arrive. Each report shows the resident's own words next to what MIGO extracted, so responders can compare, fix, and move it along.
 
 ## How we built it
 
-|              |                                    |
-| ------------ | ---------------------------------- |
-| **Frontend** | React + TanStack Router + Tailwind |
-| **Backend**  | NestJS + PostgreSQL/PostGIS        |
-| **Chat**     | Vercel Chat SDK (Messenger)        |
-| **AI**       | Vercel AI SDK + Gemini             |
+|              |                                       |
+| ------------ | ------------------------------------- |
+| **Frontend** | React + TanStack Router + Tailwind    |
+| **Backend**  | NestJS + PostgreSQL/PostGIS           |
+| **Chat**     | Vercel Chat SDK (Messenger)           |
+| **AI**       | Clairic (Workers AI), Gemini fallback |
+
+### The right model isn't the biggest one
+
+We started with Gemini. It worked, but it was the wrong tool. We weren't asking it to write anything, only to fill in a handful of fields, and it took around a second (sometimes three) to do it.
+
+So we switched to [Clairic](https://developers.cloudflare.com/workers-ai/), a typed extraction model on Cloudflare Workers AI. It doesn't generate text. It answers each field directly, in one pass. On our test messages it replied in 0.3 to 0.7 seconds at about a seventh of Gemini's cost, which keeps us inside Cloudflare's free tier.
+
+Gemini is still there, but only as a fallback when Clairic fails. Not when it's unsure. If Clairic isn't confident about a field, the bot just asks, since a resident answers faster than an LLM.
+
+Those numbers come from a small set of messages we wrote ourselves. We haven't measured accuracy on real reports yet, and Clairic is less sure about times and longer place names, so residents get a few more questions than they did with Gemini. That's a trade we're fine with.
+
+### One spec, many models
+
+Each field is defined once, with its type, choices, and instructions. Every model gets the same definition, translated into whatever format it takes. Before this, we wrote the rules twice, once per model, and they'd already drifted apart.
 
 ### Confidence per field, not per report
 
@@ -60,18 +78,26 @@ The model returns each field with its own confidence instead of one guess for th
 
 That way, one bad guess, like a misread location, doesn't ride along with the good ones. A good parse just means fewer questions.
 
+### Don't ask the model what you can check
+
+Some things we stopped asking the model for entirely. It used to pick the barangay from a list of all 119. Now we look for the barangay name in the resident's own message, since a model can reword a place or make one up.
+
+It also used to list everyone hurt, and both models kept miscounting. Now it only answers whether anyone's hurt, and the bot asks about each person.
+
 ### Uncertainty is visible
 
 The confidence is saved with the report. Reports the model was unsure about get flagged for attention, so responders know what to check first.
 
 ### The model is optional
 
-If the model is slow, fails, or is turned off, the bot simply asks every question itself.
+If Clairic fails, Gemini takes over. If both fail, or are turned off, the bot simply asks every question itself.
 
 The same goes for the whole system. Every bot message includes the hotline, and both channels share one pipeline. If any part goes down, residents can still reach a person.
 
 ## What I learned
 
 Adding an LLM to an app is easy. In a critical system, the hard part is deciding what happens when it's wrong, and making that path just as good as the one where it's right.
+
+It also taught me to pick the model for the job, not the other way around. Most of what we needed was extraction, and a model built only for that turned out faster, cheaper, and easier to reason about than a general one.
 
 That design didn't come from us, though. MDRRMO already worked that way. We only saw it because we went to their office and listened first.
