@@ -45,9 +45,35 @@ A resident's first message becomes a report right away, so it reaches responders
 
 Not every message is a report. Questions about the office get answered from its own info, and "how's my report?" gets the report's status. Anything unclear is treated as an incident, so an emergency never waits on the bot figuring out what it is.
 
+```mermaid
+flowchart TD
+    MSG([Resident messages]) --> READ{MIGO reads it}
+    READ -->|question| ANS([Answers from office info])
+    READ -->|status check| STAT([Sends report status])
+    READ -->|anything else| FILED[Report filed]
+    FILED -->|details missing| ASK[Asks what's missing]
+    FILED -->|all read| REVIEW
+    ASK -->|someone hurt| PEOPLE[Asks about each person]
+    ASK -->|all answered| REVIEW
+    PEOPLE --> REVIEW[Resident checks summary]
+    REVIEW -->|confirm| SENT([Sent with tracking link])
+    REVIEW -->|edit| ASK
+    REVIEW -->|cancel| CANCEL([Cancelled])
+
+    style READ fill:#1f2020
+```
+
 Residents aren't asked how serious it is. MIGO sets severity from simple rules, like the incident type and whether anyone's hurt, and it only ever goes up. Until a responder confirms it, the badge stays marked as an estimate.
 
 Responders get a live feed, a board, a map, and a queue of reports that need attention, with a chime when new ones arrive. Each report shows the resident's own words next to what MIGO extracted, so responders can compare, fix, and move it along.
+
+```mermaid
+flowchart LR
+    P[Pending] -->|Validate| V[Validated] -->|Mark dispatched| D[Dispatched]
+    D -->|Mark resolved| R[Resolved] -->|Close report| C([Closed])
+    P -->|Mark invalid| I([Invalid])
+    V -->|Mark invalid| I
+```
 
 ## How we built it
 
