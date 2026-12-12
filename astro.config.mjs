@@ -24,6 +24,8 @@ export default defineConfig({
         startOnLoad: false,
         logLevel: "error",
         securityLevel: "strict",
+        layout: "elk",
+        flowchart: { curve: "linear" },
       },
     }),
     mdx({ optimize: true }),
