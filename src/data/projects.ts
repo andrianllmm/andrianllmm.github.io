@@ -52,6 +52,7 @@ export const projects: Project[] = [
     demoURL: "https://pypi.org/project/aklstemmer",
     repoURL: "https://github.com/andrianllmm/aklanon-stemmer",
     skills: ["python"],
+    image: "/images/projects/aklstemmer/preview.png",
     relatedCaseStudies: ["aklstemmer"],
   },
   {
