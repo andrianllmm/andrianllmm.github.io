@@ -265,6 +265,7 @@ export const projects: Project[] = [
     skills: ["python", "pandas"],
     demoURL: "https://pypi.org/project/taglid",
     repoURL: "https://github.com/andrianllmm/taglid",
+    image: "/images/projects/taglid/preview.png",
     relatedCaseStudies: ["taglid"],
   },
   {
