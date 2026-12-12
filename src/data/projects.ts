@@ -277,6 +277,7 @@ export const projects: Project[] = [
     demoURL: "https://pypi.org/project/tglstemmer",
     repoURL: "https://github.com/andrianllmm/tagalog-stemmer",
     skills: ["python"],
+    image: "/images/projects/tglstemmer/preview.png",
     relatedCaseStudies: ["tglstemmer"],
   },
   {
