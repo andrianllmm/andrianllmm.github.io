@@ -65,7 +65,7 @@ _Mar 2026 – present_
 
 Incident intake system turning residents' Messenger reports into structured incidents for MDRRMO Miagao.
 
-- Designed LLM parsing of multilingual reports that fills only high-confidence fields and works without the model.
+- Designed System 1 extraction of multilingual reports with System 2 fallback, cutting cost per message ~7x and latency under 1s, filling only high-confidence fields and working without either model.
 
 - Led a 5-person team in two-week Agile sprints, organizing 40+ user stories into epics and parallel tracks.
 
