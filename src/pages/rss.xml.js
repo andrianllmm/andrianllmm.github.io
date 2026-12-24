@@ -8,6 +8,10 @@ export async function GET(context) {
     (post) => !post.data.draft,
   );
 
+  const caseStudies = (await getCollection("caseStudies")).filter(
+    (caseStudy) => !caseStudy.data.draft,
+  );
+
   const activeProjects = projects.filter((project) => !project.draft);
 
   const items = [
@@ -16,6 +20,12 @@ export async function GET(context) {
       description: post.data.description,
       pubDate: post.data.date,
       link: `/${post.collection}/${post.id}/`,
+    })),
+    ...caseStudies.map((caseStudy) => ({
+      title: caseStudy.data.title,
+      description: caseStudy.data.description,
+      pubDate: caseStudy.data.date,
+      link: `/case-studies/${caseStudy.id}/`,
     })),
     ...activeProjects.map((project) => ({
       title: project.title,
