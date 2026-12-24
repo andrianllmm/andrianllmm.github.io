@@ -25,7 +25,7 @@ export const PINNED_SKILLS = [
   "docker",
 ];
 
-export const PINNED_WORK = ["sentimo"];
+export const PINNED_WORK = ["sentimo", "morphelabs", "flyrank-ai"];
 
 export const PINNED_PROJECTS = ["manobela", "migo", "lunop", "iskommerce"];
 

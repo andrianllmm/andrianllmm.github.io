@@ -4,7 +4,13 @@ import FormattedDateRange from "./FormattedDateRange.astro";
 import Link from "./Link.astro";
 import { formatDuration } from "@lib/utils";
 
-const { item } = Astro.props as { item: WorkItem };
+type Props = {
+  item: WorkItem;
+  /** Hide the description and "See more" link */
+  compact?: boolean;
+};
+
+const { item, compact = false } = Astro.props;
 
 const duration = formatDuration(
   new Date(item.startDate),
@@ -54,12 +60,18 @@ const duration = formatDuration(
     </div>
   </div>
 
-  <p class="mt-1 text-sm">{item.description || "—"}</p>
+  {
+    !compact && (
+      <>
+        <p class="mt-1 text-sm">{item.description || "—"}</p>
 
-  <Link
-    href={`/work/${item.id}`}
-    class="text-muted-foreground mt-2 w-fit text-sm"
-  >
-    See more
-  </Link>
+        <Link
+          href={`/work/${item.id}`}
+          class="text-muted-foreground mt-2 w-fit text-sm"
+        >
+          See more
+        </Link>
+      </>
+    )
+  }
 </div>

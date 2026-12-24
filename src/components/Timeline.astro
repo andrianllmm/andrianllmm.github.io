@@ -3,7 +3,13 @@ import type { WorkItem } from "@data/work";
 import { Icon } from "astro-icon/components";
 import WorkCard from "./WorkCard.astro";
 
-const { items } = Astro.props as { items: WorkItem[] };
+type Props = {
+  items: WorkItem[];
+  /** Items to show without their description */
+  isCompact?: (item: WorkItem) => boolean;
+};
+
+const { items, isCompact = () => false } = Astro.props;
 
 function getInitials(name: string) {
   const words = name.split(/[\s—-]+/).filter(Boolean);
@@ -35,7 +41,7 @@ function getInitials(name: string) {
             getInitials(item.company)
           )}
         </div>
-        <WorkCard item={item} />
+        <WorkCard item={item} compact={isCompact(item)} />
       </li>
     ))
   }

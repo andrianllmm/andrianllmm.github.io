@@ -246,7 +246,10 @@ const positions = [
             <Link href="/work">See my experience</Link>
           </div>
 
-          <Timeline items={work} />
+          <Timeline
+            items={work}
+            isCompact={(item) => item.employmentType === "Internship"}
+          />
         </section>
 
         <section class="animate space-y-6">
