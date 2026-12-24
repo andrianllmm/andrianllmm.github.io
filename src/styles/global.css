@@ -376,13 +376,16 @@
   scrollbar-width: none; /* Firefox */
 }
 
-.animate {
-  @apply -translate-y-3 opacity-0;
-  @apply transition-all duration-300 ease-out;
-}
+/* Content stays visible without JavaScript or with reduced motion. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .animate {
+    @apply -translate-y-3 opacity-0;
+    @apply transition-all duration-300 ease-out;
+  }
 
-.animate.show {
-  @apply translate-y-0 opacity-100;
+  .animate.show {
+    @apply translate-y-0 opacity-100;
+  }
 }
 
 /* copy code button on codeblocks */
