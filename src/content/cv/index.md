@@ -87,13 +87,13 @@ Leptospirosis surge forecasting and response planning tool for the Iloilo City H
 
 _Dec 2025 – Feb 2026_
 
-Driver monitoring system using real-time computer vision for in-vehicle safety.
+Driver monitoring system using real-time, on-device computer vision for in-vehicle safety.
 
 - Delivered a deployed driver-monitoring app in a 3-week hackathon sprint as team lead, winning 1st place.
 
 - Built a real-time CV pipeline (MediaPipe, YOLOv8, OpenCV, ONNX Runtime) detecting drowsiness, distraction, and phone use, with calibration and debouncing to cut false alerts.
 
-- Designed a WebRTC streaming architecture that offloads inference to the backend, keeping the mobile app lightweight.
+- Moved inference from a WebRTC backend onto the phone after the hackathon, so monitoring works offline at 10+ fps on a budget device.
 
 ## **[Iskommerce](https://github.com/andrianllmm/iskommerce)**
 

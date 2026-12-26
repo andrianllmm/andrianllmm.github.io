@@ -73,11 +73,11 @@ cv:
       - name: "[Manobela](https://github.com/popcorn-prophets/manobela) (TrackTech Hackathon Winner)"
         start_date: 2025-12
         end_date: 2026-02
-        summary: "Driver monitoring system using real-time computer vision for in-vehicle safety."
+        summary: "Driver monitoring system using real-time, on-device computer vision for in-vehicle safety."
         highlights:
           - "Delivered a deployed driver-monitoring app in a 3-week hackathon sprint as team lead, winning 1st place."
           - "Built a real-time CV pipeline (MediaPipe, YOLOv8, OpenCV, ONNX Runtime) detecting drowsiness, distraction, and phone use, with calibration and debouncing to cut false alerts."
-          - "Designed a WebRTC streaming architecture that offloads inference to the backend, keeping the mobile app lightweight."
+          - "Moved inference from a WebRTC backend onto the phone after the hackathon, so monitoring works offline at 10+ fps on a budget device."
 
       - name: "[Iskommerce](https://github.com/andrianllmm/iskommerce)"
         start_date: 2026-03

@@ -172,7 +172,8 @@ export const projects: Project[] = [
   {
     id: "manobela",
     title: "Manobela",
-    description: "A driver monitoring mobile app using computer vision",
+    description:
+      "A driver monitoring mobile app using on-device computer vision",
     startDate: "2025-12",
     endDate: "2026-02",
     demoURL: "https://manobela.andrianllmm.dev",
