@@ -1,6 +1,6 @@
 ---
 title: "Making driver safety monitoring accessible with just a phone camera"
-description: "Most driver monitoring systems require expensive hardware, so Manobela uses phones to detect drowsiness and distraction in real time."
+description: "Most driver monitoring systems require expensive hardware. Manobela detects drowsiness and distraction in real time with just a phone, even without a connection."
 date: "2026-02-03"
 image: "./mockups/mockup_monitoring_annotated.png"
 ---
@@ -19,13 +19,15 @@ import Callout from "@components/Callout.astro";
   Manobela won _first place_ at the [TrackTech Hackathon 2026](/posts/tracktech26-reflections)! [^1]
 </Callout>
 
-Manobela is a driver monitoring system that uses only a smartphone camera to detect unsafe driving behaviors such as drowsiness, distraction, and phone use.
+Manobela is a driver monitoring system that uses only a smartphone camera to detect unsafe driving behaviors such as drowsiness, distraction, and phone use. The detection runs on the phone itself, so it keeps working without a connection.
 
 ## Why we built it
 
 Manobela started as our project for the <a href="/posts/tracktech26-reflections" target="_blank">TrackTech Hackathon 2026</a>. The theme was road safety, and we picked driver monitoring because it's a problem computer vision is actually good at.
 
 Existing driver monitoring systems usually need dedicated hardware or fleet equipment, which puts them out of reach for everyday drivers. We wanted to try the opposite: what if the phone people already have in the car was enough?
+
+The hackathon version only got partway there. The phone was the camera, but a server did the detection, so you also needed a good connection. In December 2026, we moved the detection onto the phone.
 
 ## How it turned out
 
@@ -44,7 +46,7 @@ It watches eye closure, yawning, head position, gaze direction, and phone usage,
 
 ### Video analysis
 
-Besides live monitoring, users can upload recorded driving videos for analysis.
+Besides live monitoring, users can pick a recorded driving video and have the phone analyze it.
 
 <Image src={uploadsImg} alt="Uploads" class="w-full max-w-80" data-zoomable />
 
@@ -81,7 +83,7 @@ Monitoring can start automatically when navigation does, and each trip is tied t
 
 ### Configuration
 
-Users can customize monitoring behavior, including alerts, session logging, and API settings for different deployments.
+Users can customize monitoring behavior, including alerts, session logging, and whether detection runs on the phone or on a server.
 
 <Image src={settingsImg} alt="Settings" class="w-full max-w-80" data-zoomable />
 
@@ -94,18 +96,43 @@ Users can customize monitoring behavior, including alerts, session logging, and 
 
 ### Technologies we used
 
-|                     |                                                          |
-| ------------------- | -------------------------------------------------------- |
-| **Backend**         | Python, FastAPI                                          |
-| **Mobile App**      | TypeScript, React Native, Expo, Drizzle ORM, TailwindCSS |
-| **Computer Vision** | OpenCV, MediaPipe, YOLOv8, ONNX Runtime                  |
-| **Real-time**       | WebRTC, WebSockets                                       |
-| **Website**         | Next.js                                                  |
-| **Deployment**      | Docker, Azure App Service, Vercel, Expo EAS              |
+|                 |                                                          |
+| --------------- | -------------------------------------------------------- |
+| **Backend**     | Python, FastAPI                                          |
+| **Mobile App**  | TypeScript, React Native, Expo, Drizzle ORM, TailwindCSS |
+| **On-device**   | Kotlin, CameraX, MediaPipe, EfficientDet-Lite0           |
+| **Server-side** | OpenCV, MediaPipe, YOLOv8, ONNX Runtime                  |
+| **Real-time**   | WebRTC, WebSockets                                       |
+| **Website**     | Next.js                                                  |
+| **Deployment**  | Docker, Render, Vercel, GitHub Actions                   |
 
-### Real-time computer vision pipeline
+### Starting with a server
 
-The biggest technical challenge was getting real-time video processing working reliably. The mobile app streams frames to the backend over WebRTC, which runs detection and sends results back. That kept the app lightweight since all the heavy processing happens server-side, but it meant network conditions became part of the system, not just an implementation detail.
+For the hackathon, the app streamed video to the backend over WebRTC. The backend ran detection and sent the results back. That kept the app light and let us build the whole pipeline in Python, which mattered with only a few weeks to work with.
+
+The cost was that detection depended on the network. A driver on a road with bad signal would lose the alerts, and every session sent video of their face to a server.
+
+### Moving detection onto the phone
+
+Now a native module opens the camera and runs MediaPipe's face landmark and phone detection models. It passes the results to TypeScript, which computes the metrics and triggers the alerts. The server mode is still there as an option.
+
+**Speed**
+
+Before building on it, we benchmarked the module on a Galaxy A06, a budget phone.
+
+|                     | Result    | Target |
+| ------------------- | --------- | ------ |
+| **Face detection**  | 10-14 fps | 10 fps |
+| **Phone detection** | 3 fps     | 2 fps  |
+| **Latency (p95)**   | 195 ms    | 200 ms |
+
+**Matching the server**
+
+The metrics were written in Python, so we ported them to TypeScript. To check the port, we exported reference data from the Python version and tested against it. Measurements match to 6 decimals, and in synthetic scenarios every alert changes within 2 frames of the original.
+
+**Timing**
+
+The Python version counted frames to decide when to alert. A phone's frame rate moves around, so the same count could mean a different amount of time. The port uses elapsed time instead, and gaps in the video no longer count toward an alert.
 
 ### Detecting driver behavior
 
@@ -129,7 +156,7 @@ A short calibration period establishes the driver's normal position before detec
 
 **Phone detection**
 
-YOLOv8 detects objects in the frame, including mobile phones.
+An object detector looks for mobile phones in the frame. On the phone it's EfficientDet-Lite0, and on the server it's YOLOv8.
 Persistent high-confidence detections are treated as possible phone usage.
 
 ### Making detections usable
@@ -143,6 +170,8 @@ Manobela was the biggest project I've built and led at the time. It pushed me pa
 The hardest part for me was making everything work together in real time. WebRTC was new to me, and reliable video streaming brought in problems normal web apps don't have.
 
 I also learned computer vision gets a lot messier outside controlled environments. Lighting, camera angles, face shapes, movement, etc. affect detection quality, and a model still needs a lot of engineering before it feels reliable.
+
+Moving to the phone taught me that where a model runs is a product decision. The server was the right call for a hackathon deadline, but an app that warns drivers shouldn't stop working when the signal drops.
 
 ---
 
