@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import mdx from "@astrojs/mdx";
@@ -27,6 +28,7 @@ export default defineConfig({
         securityLevel: "strict",
         layout: "elk",
         flowchart: { curve: "linear" },
+        themeCSS: readFileSync("./src/styles/mermaid.css", "utf8"),
       },
     }),
     mdx({ optimize: true }),

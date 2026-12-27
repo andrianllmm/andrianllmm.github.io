@@ -55,8 +55,6 @@ config:
 flowchart LR
     SRC([pipeline.griz]) --> SCAN[Scanner] --> |tokens| PARSE[Recursive descent parser]
     PARSE --> |syntax tree| EVAL[Tree-walking evaluator] --> OUT([Result table])
-
-    style SRC fill:#1f2020
 ```
 
 Parsing wasn't the hard part. The semantics were.
