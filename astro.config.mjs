@@ -6,6 +6,7 @@ import tailwindcss from "@tailwindcss/vite";
 import icon from "astro-icon";
 import mermaid from "astro-mermaid";
 import partytown from "@astrojs/partytown";
+import ulingShiki from "./src/styles/uling-shiki.json" with { type: "json" };
 
 // https://astro.build/config
 export default defineConfig({
@@ -43,7 +44,7 @@ export default defineConfig({
   },
   markdown: {
     shikiConfig: {
-      theme: "css-variables",
+      theme: ulingShiki,
     },
   },
 });

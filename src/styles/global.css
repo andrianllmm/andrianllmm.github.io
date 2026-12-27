@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "medium-zoom/dist/style.css";
+@import "./uling.css";
 
 @plugin '@tailwindcss/typography';
 @plugin '@tailwindcss/forms';
@@ -9,111 +10,27 @@
 :root {
   --radius: 0.75rem;
 
-  --background: #ffffff;
-  --foreground: #171717;
-
-  --background-accent: #f5f5f5;
-  --foreground-accent: #404040;
-
-  --background-dim: #f0f0f0;
-  --foreground-dim: #737373;
-
-  --foreground-border: #e5e5e5;
-
-  --gray: #a1a1a1;
-
-  --red: #c45a5a;
-  --orange: #c8894a;
-  --yellow: #c2a24a;
-  --green: #5f8f6b;
-  --blue: #4f7f9e;
-  --purple: #7a6aa6;
-
-  --primary: var(--green);
-  --primary-foreground: var(--foreground);
-  --secondary: var(--yellow);
-  --secondary-foreground: var(--foreground);
-  --accent: var(--background-accent);
-  --accent-foreground: var(--foreground-accent);
-  --success: var(--green);
-  --success-foreground: var(--foreground);
-  --destructive: var(--red);
-  --destructive-foreground: var(--foreground);
-  --warning: var(--orange);
-  --warning-foreground: var(--foreground);
-  --info: var(--blue);
-  --info-foreground: var(--foreground);
-  --muted: var(--background-dim);
-  --muted-foreground: var(--foreground-dim);
-  --border: var(--foreground-border);
+  /* Colors come from uling.css, which also handles dark mode. */
+  --background: var(--uling-bg);
+  --foreground: var(--uling-text);
+  --primary: var(--uling-sage);
+  --primary-foreground: var(--uling-bg);
+  --secondary: var(--uling-ochre);
+  --secondary-foreground: var(--uling-bg);
+  --accent: var(--uling-raised);
+  --accent-foreground: var(--uling-muted);
+  --success: var(--uling-sage);
+  --success-foreground: var(--uling-bg);
+  --destructive: var(--uling-red);
+  --destructive-foreground: var(--uling-bg);
+  --warning: var(--uling-ochre);
+  --warning-foreground: var(--uling-bg);
+  --info: var(--uling-slate);
+  --info-foreground: var(--uling-bg);
+  --muted: var(--uling-surface);
+  --muted-foreground: var(--uling-comment);
+  --border: var(--uling-border);
   --ring: var(--primary);
-
-  /* Code */
-  --astro-code-foreground: var(--foreground);
-  --astro-code-background: transparent;
-  --astro-code-token-comment: var(--muted-foreground);
-  --astro-code-token-keyword: var(--red);
-  --astro-code-token-string: var(--yellow);
-  --astro-code-token-function: var(--green);
-  --astro-code-token-constant: var(--blue);
-  --astro-code-token-parameter: var(--purple);
-  --astro-code-token-string-expression: var(--yellow);
-  --astro-code-token-punctuation: var(--muted-foreground);
-  --astro-code-token-link: var(--blue);
-}
-
-.dark {
-  --background: #000000;
-  --foreground: #ededed;
-
-  --background-accent: #111111;
-  --foreground-accent: #a1a1a1;
-
-  --background-dim: #0a0a0a;
-  --foreground-dim: #737373;
-
-  --foreground-border: #1f1f1f;
-
-  --gray: #666666;
-
-  --red: #d96b63;
-  --orange: #c98a4e;
-  --yellow: #c7a84b;
-  --green: #5f9b7a;
-  --blue: #4f7fa8;
-  --purple: #8a6fb8;
-
-  --primary: var(--green);
-  --primary-foreground: var(--foreground);
-  --secondary: var(--yellow);
-  --secondary-foreground: var(--foreground);
-  --accent: var(--background-accent);
-  --accent-foreground: var(--foreground-accent);
-  --success: var(--green);
-  --success-foreground: var(--foreground);
-  --destructive: var(--red);
-  --destructive-foreground: var(--foreground);
-  --warning: var(--orange);
-  --warning-foreground: var(--foreground);
-  --info: var(--blue);
-  --info-foreground: var(--foreground);
-  --muted: var(--background-dim);
-  --muted-foreground: var(--foreground-dim);
-  --border: var(--foreground-border);
-  --ring: var(--primary);
-
-  /* Code */
-  --astro-code-foreground: var(--foreground);
-  --astro-code-background: transparent;
-  --astro-code-token-comment: var(--muted-foreground);
-  --astro-code-token-keyword: var(--red);
-  --astro-code-token-string: var(--yellow);
-  --astro-code-token-function: var(--green);
-  --astro-code-token-constant: var(--blue);
-  --astro-code-token-parameter: var(--purple);
-  --astro-code-token-string-expression: var(--yellow);
-  --astro-code-token-punctuation: var(--muted-foreground);
-  --astro-code-token-link: var(--blue);
 }
 
 @theme inline {
@@ -229,11 +146,7 @@
 
   mark,
   article mark {
-    @apply bg-primary/30 text-primary/70 rounded px-0.75 py-0.25;
-  }
-
-  body::selection {
-    @apply text-primary/70 bg-primary/30;
+    @apply bg-warning/25 text-foreground rounded px-0.75 py-0.25;
   }
 
   pre {
@@ -357,12 +270,7 @@
 
   /* Custom selection. */
   ::selection {
-    background: color-mix(in oklab, var(--primary) 25%, transparent);
-    color: var(--primary);
-  }
-  ::-moz-selection {
-    background: color-mix(in oklab, var(--primary) 25%, transparent);
-    color: var(--primary);
+    background: var(--uling-selection);
   }
 }
 
