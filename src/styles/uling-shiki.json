@@ -1,0 +1,420 @@
+{
+  "name": "uling",
+  "type": "dark",
+  "colors": {
+    "editor.background": "var(--uling-bg)",
+    "editor.foreground": "var(--uling-text)"
+  },
+  "tokenColors": [
+    {
+      "name": "variable",
+      "scope": [
+        "variable",
+        "support.variable",
+        "entity.name.variable",
+        "meta.definition.variable",
+        "variable.parameter",
+        "meta.embedded",
+        "source.groovy.embedded",
+        "meta.template.expression",
+        "string meta.image.inline.markdown",
+        "string variable",
+        "variable.legacy.builtin.python",
+        "variable.language.wildcard.java",
+        "storage.modifier.import.java",
+        "storage.modifier.package.java",
+        "markup.bold",
+        "markup.italic",
+        "constant.other.table-name",
+        "constant.other.database-name"
+      ],
+      "settings": {
+        "foreground": "var(--uling-text)"
+      }
+    },
+    {
+      "name": "punctuation",
+      "scope": [
+        "punctuation",
+        "meta.brace",
+        "keyword.operator",
+        "storage.type.function.arrow",
+        "delimiter",
+        "punctuation.definition.tag",
+        "punctuation.separator",
+        "punctuation.terminator",
+        "meta.tag.sgml punctuation",
+        "meta.separator.markdown"
+      ],
+      "settings": {
+        "foreground": "var(--uling-faint)"
+      }
+    },
+    {
+      "name": "comment",
+      "scope": [
+        "comment",
+        "punctuation.definition.comment",
+        "string.quoted.docstring",
+        "string.quoted.docstring punctuation.definition.string",
+        "string.comment",
+        "markup.quote",
+        "punctuation.definition.quote.begin.markdown"
+      ],
+      "settings": {
+        "foreground": "var(--uling-comment)"
+      }
+    },
+    {
+      "name": "keyword",
+      "scope": [
+        "keyword",
+        "keyword.control",
+        "keyword.other",
+        "entity.name.tag",
+        "meta.preprocessor",
+        "meta.directive",
+        "keyword.operator.new",
+        "keyword.operator.delete",
+        "keyword.operator.expression",
+        "keyword.operator.cast",
+        "keyword.operator.sizeof",
+        "keyword.operator.alignof",
+        "keyword.operator.alignas",
+        "keyword.operator.typeid",
+        "keyword.operator.instanceof",
+        "keyword.operator.noexcept",
+        "keyword.operator.wordlike",
+        "keyword.operator.logical.python",
+        "keyword.operator.word",
+        "keyword.control.at-rule punctuation.definition.keyword",
+        "punctuation.definition.directive",
+        "punctuation.definition.template-expression",
+        "punctuation.section.embedded",
+        "punctuation.definition.list.begin.markdown",
+        "storage.type.class.jsdoc",
+        "comment keyword",
+        "comment storage.type",
+        "punctuation.definition.block.tag.jsdoc",
+        "storage.modifier.import",
+        "storage.type.import",
+        "meta.tag.sgml.doctype",
+        "support.function.git-rebase"
+      ],
+      "settings": {
+        "foreground": "var(--uling-eucalyptus)"
+      }
+    },
+    {
+      "name": "declaration",
+      "scope": [
+        "storage",
+        "storage.type",
+        "storage.modifier",
+        "keyword.other.fn",
+        "keyword.declaration",
+        "keyword.type.go",
+        "keyword.struct.go",
+        "keyword.interface.go",
+        "keyword.function.go",
+        "keyword.const.go",
+        "keyword.var.go"
+      ],
+      "settings": {
+        "foreground": "var(--uling-rose)"
+      }
+    },
+    {
+      "name": "function",
+      "scope": [
+        "entity.name.function",
+        "entity.function",
+        "support.function",
+        "entity.name.quasi-quoter",
+        "meta.function-call.generic",
+        "entity.name.command",
+        "support.constant.handlebars",
+        "source.powershell variable.other.member",
+        "entity.name.operator",
+        "entity.other.attribute-name.class.css",
+        "entity.other.attribute-name.id.css",
+        "entity.other.attribute-name.parent-selector",
+        "entity.other.attribute-name.scss",
+        "entity.other.attribute-name.class punctuation.definition.entity",
+        "entity.other.attribute-name.id punctuation.definition.entity",
+        "source.css entity.other.attribute-name.class",
+        "source.css.less entity.other.attribute-name.id",
+        "entity.other.attribute-name.placeholder.css"
+      ],
+      "settings": {
+        "foreground": "var(--uling-sage)"
+      }
+    },
+    {
+      "name": "string",
+      "scope": [
+        "string",
+        "punctuation.definition.string",
+        "meta.embedded.assembly",
+        "meta.preprocessor.string",
+        "constant.other.color",
+        "constant.other.color punctuation",
+        "constant.other.rgb-value",
+        "markup.inline.raw",
+        "markup.raw",
+        "string.unquoted",
+        "entity.name.import.go"
+      ],
+      "settings": {
+        "foreground": "var(--uling-clay)"
+      }
+    },
+    {
+      "name": "property",
+      "scope": [
+        "meta.object-literal.key",
+        "variable.object.property",
+        "support.type.property-name",
+        "support.type.property-name punctuation",
+        "support.type.vendored.property-name",
+        "entity.other.attribute-name",
+        "variable.css",
+        "variable.scss",
+        "variable.argument.css",
+        "variable.parameter.function-call",
+        "meta.structure.dictionary.key.python",
+        "entity.name.tag.yaml",
+        "variable.other.key",
+        "support.type.property-name.toml",
+        "keyword.other.definition.ini",
+        "variable.other.assignment.prisma",
+        "entity.name.label.cs"
+      ],
+      "settings": {
+        "foreground": "var(--uling-ochre)"
+      }
+    },
+    {
+      "name": "constant",
+      "scope": [
+        "constant",
+        "constant.numeric",
+        "constant.language",
+        "constant.character",
+        "support.constant",
+        "keyword.other.unit",
+        "variable.other.enummember",
+        "meta.preprocessor.numeric",
+        "constant.sha.git-rebase",
+        "constant.other.symbol",
+        "constant.other.symbol punctuation",
+        "keyword.operator.plus.exponent",
+        "keyword.operator.minus.exponent",
+        "constant.other.option"
+      ],
+      "settings": {
+        "foreground": "var(--uling-mauve)"
+      }
+    },
+    {
+      "name": "type",
+      "scope": [
+        "entity",
+        "entity.name",
+        "support",
+        "constant.other.haskell",
+        "variable.language.relations.prisma",
+        "entity.name.type",
+        "entity.name.class",
+        "entity.name.namespace",
+        "entity.name.scope-resolution",
+        "entity.other.attribute",
+        "entity.other.inherited-class",
+        "support.type",
+        "keyword.other.type",
+        "support.class",
+        "support.class.component",
+        "meta.type.cast.expr",
+        "meta.type.new.expr",
+        "support.constant.math",
+        "support.constant.dom",
+        "support.constant.json",
+        "keyword.map.go",
+        "keyword.channel.go",
+        "storage.type.sql",
+        "storage.type.primitive",
+        "storage.type.built-in",
+        "storage.type.numeric",
+        "storage.type.byte",
+        "storage.type.boolean",
+        "storage.type.core.rust",
+        "storage.type.string.go",
+        "storage.type.uintptr.go",
+        "storage.type.error.go",
+        "storage.type.rune.go",
+        "storage.type.cs",
+        "storage.type.generic.cs",
+        "storage.type.modifier.cs",
+        "storage.type.variable.cs",
+        "storage.type.java",
+        "storage.type.generic.java",
+        "storage.type.object.array.java",
+        "storage.type.primitive.array.java",
+        "storage.type.token.java",
+        "storage.type.groovy",
+        "storage.type.generic.groovy",
+        "storage.type.parameters.groovy",
+        "storage.type.object.array.groovy",
+        "storage.type.primitive.array.groovy",
+        "storage.type.haskell",
+        "keyword.type.cs",
+        "entity.name.section.group-title",
+        "support.type.property-name.table",
+        "comment entity.name.type"
+      ],
+      "settings": {
+        "foreground": "var(--uling-slate)"
+      }
+    },
+    {
+      "name": "special",
+      "scope": [
+        "string.regexp",
+        "string.regexp punctuation",
+        "constant.regexp",
+        "constant.other.character-class",
+        "constant.character.escape",
+        "constant.other.placeholder",
+        "keyword.operator.quantifier.regexp",
+        "keyword.operator.or.regexp",
+        "keyword.operator.negation.regexp",
+        "keyword.control.anchor.regexp",
+        "entity.name.function.decorator",
+        "punctuation.definition.decorator",
+        "meta.decorator punctuation.decorator",
+        "storage.type.annotation",
+        "punctuation.definition.annotation",
+        "variable.language",
+        "entity.name.label",
+        "entity.name.lifetime",
+        "entity.name.type.lifetime",
+        "punctuation.definition.lifetime",
+        "variable.other.normal.shell punctuation",
+        "variable.other.special"
+      ],
+      "settings": {
+        "foreground": "var(--uling-mauve)"
+      }
+    },
+    {
+      "name": "heading",
+      "scope": [
+        "markup.heading",
+        "markup.heading entity.name",
+        "markup.heading punctuation.definition.heading",
+        "entity.name.section"
+      ],
+      "settings": {
+        "foreground": "var(--uling-sage)"
+      }
+    },
+    {
+      "name": "link",
+      "scope": [
+        "markup.underline.link",
+        "string.other.link",
+        "constant.other.reference.link",
+        "meta.link"
+      ],
+      "settings": {
+        "foreground": "var(--uling-slate)"
+      }
+    },
+    {
+      "name": "inserted",
+      "scope": ["markup.inserted", "punctuation.definition.inserted"],
+      "settings": {
+        "foreground": "var(--uling-sage)"
+      }
+    },
+    {
+      "name": "deleted",
+      "scope": ["markup.deleted", "punctuation.definition.deleted"],
+      "settings": {
+        "foreground": "var(--uling-red)"
+      }
+    },
+    {
+      "name": "changed",
+      "scope": [
+        "markup.changed",
+        "punctuation.definition.changed",
+        "meta.diff.range",
+        "meta.diff.range punctuation"
+      ],
+      "settings": {
+        "foreground": "var(--uling-ochre)"
+      }
+    },
+    {
+      "name": "diffHeader",
+      "scope": [
+        "meta.diff.header",
+        "meta.diff.index",
+        "meta.diff.header punctuation"
+      ],
+      "settings": {
+        "foreground": "var(--uling-slate)"
+      }
+    },
+    {
+      "name": "invalid",
+      "scope": ["invalid", "message.error"],
+      "settings": {
+        "foreground": "var(--uling-red)"
+      }
+    },
+    {
+      "name": "deprecated",
+      "scope": ["invalid.deprecated"],
+      "settings": {
+        "foreground": "var(--uling-comment)"
+      }
+    },
+    {
+      "name": "bold",
+      "scope": [
+        "markup.bold",
+        "markup.strong",
+        "strong",
+        "markup.heading",
+        "markup.heading entity.name",
+        "entity.name.section.markdown"
+      ],
+      "settings": {
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "italic",
+      "scope": ["markup.italic", "markup.emphasis", "emphasis"],
+      "settings": {
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "underline",
+      "scope": ["markup.underline"],
+      "settings": {
+        "fontStyle": "underline"
+      }
+    },
+    {
+      "name": "strikethrough",
+      "scope": ["markup.strikethrough", "invalid.deprecated"],
+      "settings": {
+        "fontStyle": "strikethrough"
+      }
+    }
+  ]
+}

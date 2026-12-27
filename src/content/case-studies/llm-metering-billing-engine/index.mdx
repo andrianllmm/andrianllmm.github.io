@@ -13,8 +13,6 @@ flowchart LR
     Quota -->|ok| Cost[CostService]
     Cost --> DB[(Postgres)]
     Quota -->|over limit| Reject[Rate limit exceeded]
-
-    style Client fill:#1f2020
 ```
 
 ## Idempotency

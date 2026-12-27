@@ -59,8 +59,6 @@ flowchart TD
     REVIEW -->|confirm| SENT([Sent with tracking link])
     REVIEW -->|edit| ASK
     REVIEW -->|cancel| CANCEL([Cancelled])
-
-    style READ fill:#1f2020
 ```
 
 Residents aren't asked how serious it is. MIGO sets severity from simple rules, like the incident type and whether anyone's hurt, and it only ever goes up. Until a responder confirms it, the badge stays marked as an estimate.

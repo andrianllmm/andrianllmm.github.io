@@ -1,0 +1,46 @@
+/* Passed to Mermaid as `themeCSS`. The variables let diagrams follow the mode. */
+.node rect,
+.node circle,
+.node ellipse,
+.node polygon,
+.node path {
+  fill: var(--uling-raised);
+  stroke: var(--uling-faint);
+}
+
+/* Hand-drawn shapes are a hatched path under an outline. */
+.rough-node path {
+  stroke: var(--uling-faint);
+}
+.rough-node path:first-child {
+  stroke: var(--uling-raised);
+}
+.node .state-start path {
+  fill: none;
+  stroke: var(--uling-comment);
+}
+
+.label,
+.label text,
+.nodeLabel,
+span {
+  fill: var(--uling-text);
+  color: var(--uling-text);
+}
+.edgeLabel,
+.edgeLabel p,
+.labelBkg {
+  background-color: var(--uling-bg);
+  color: var(--uling-muted);
+}
+
+.flowchart-link,
+.edgePaths .path,
+.transition {
+  stroke: var(--uling-comment);
+}
+.marker,
+marker path {
+  fill: var(--uling-comment);
+  stroke: var(--uling-comment);
+}

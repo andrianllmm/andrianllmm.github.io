@@ -1,0 +1,43 @@
+/* Uling. Generated from palette.json. */
+:root {
+  --uling-bg: #fcfcfa;
+  --uling-surface: #f6f4f1;
+  --uling-raised: #eeede9;
+  --uling-line: #dfe4da;
+  --uling-selection: #c5d3b8;
+  --uling-border: #e1dfdb;
+  --uling-faint: #83807b;
+  --uling-comment: #68625b;
+  --uling-muted: #5e5a55;
+  --uling-text: #1d1a17;
+  --uling-sage: #506a34;
+  --uling-eucalyptus: #25685b;
+  --uling-rose: #9b4851;
+  --uling-clay: #93532d;
+  --uling-ochre: #7b6115;
+  --uling-slate: #3d667e;
+  --uling-mauve: #775079;
+  --uling-red: #ba2b28;
+}
+
+.dark,
+[data-theme="dark"] {
+  --uling-bg: #000000;
+  --uling-surface: #0f0e0c;
+  --uling-raised: #191715;
+  --uling-line: #1c1f19;
+  --uling-selection: #2f3926;
+  --uling-border: #2b2826;
+  --uling-faint: #6f6b67;
+  --uling-comment: #948e86;
+  --uling-muted: #a8a49e;
+  --uling-text: #e4e1da;
+  --uling-sage: #a7c193;
+  --uling-eucalyptus: #83b09e;
+  --uling-rose: #d8969d;
+  --uling-clay: #ddb08e;
+  --uling-ochre: #dcc58f;
+  --uling-slate: #8aaabd;
+  --uling-mauve: #b8a1c3;
+  --uling-red: #e66e68;
+}

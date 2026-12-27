@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import mdx from "@astrojs/mdx";
@@ -6,6 +7,7 @@ import tailwindcss from "@tailwindcss/vite";
 import icon from "astro-icon";
 import mermaid from "astro-mermaid";
 import partytown from "@astrojs/partytown";
+import ulingShiki from "./src/styles/uling-shiki.json" with { type: "json" };
 
 // https://astro.build/config
 export default defineConfig({
@@ -26,6 +28,7 @@ export default defineConfig({
         securityLevel: "strict",
         layout: "elk",
         flowchart: { curve: "linear" },
+        themeCSS: readFileSync("./src/styles/mermaid.css", "utf8"),
       },
     }),
     mdx({ optimize: true }),
@@ -43,7 +46,7 @@ export default defineConfig({
   },
   markdown: {
     shikiConfig: {
-      theme: "css-variables",
+      theme: ulingShiki,
     },
   },
 });

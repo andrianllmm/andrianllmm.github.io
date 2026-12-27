@@ -61,8 +61,6 @@ flowchart TD
 
     R22 --> R221["1: d"]
     R22 --> R222["1: e"]
-
-    style Root fill:#1f2020
 ```
 
 ZipZap uses <a href="https://en.wikipedia.org/wiki/Canonical_Huffman_code" target="_blank">canonical Huffman codes</a>, so instead of storing the whole tree, it only stores enough metadata to rebuild the codebook on decompression.
@@ -87,8 +85,6 @@ flowchart TD
     CANONICAL --> ENCODE_CHARS[Encode characters]
     ENCODE_CHARS --> WRITE[Write metadata and packed bytes]
     WRITE --> END([Output: compressed.zz])
-
-    style START fill:#1f2020
 ```
 
 All the major data structures are implemented from scratch, no `heapq` or `defaultdict`. The hardest part wasn't the structures themselves but handling raw bits: packing encoded data, tracking unused padding bits, and reconstructing the original text exactly on decompression.
