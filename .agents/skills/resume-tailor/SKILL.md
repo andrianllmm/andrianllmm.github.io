@@ -14,7 +14,7 @@ Use this skill when the user wants to:
 - Create a targeted version of their resume
 - Mentions: "tailor resume", "customize resume", "target role", "specific job", "match job description"
 
-Use AFTER job-description-analyzer to know what to emphasize.
+Use AFTER analyzing the job description to know what to emphasize.
 
 ## Core Capabilities
 
