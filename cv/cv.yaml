@@ -91,11 +91,11 @@ cv:
       - name: "[Iskommerce](https://github.com/andrianllmm/iskommerce)"
         start_date: 2026-03
         end_date: 2026-05
-        summary: "C2C marketplace for UP Visayas students, replacing scattered Facebook selling posts with structured listings."
+        summary: "Campus marketplace for UP Visayas students with a content-based recommendation system for listings."
         highlights:
-          - "Built semantic search, similar-item recommendations, and a personalized feed on MiniLM embeddings and pgvector."
-          - "Designed a modular monolith architecture for the full-stack app, shipped in a 3-month Agile cycle."
-          - "Implemented real-time WebSocket messaging and notifications, with buyer-seller chats tied to each listing."
+          - "Built a personalized feed ranking listings against user embeddings, learned from searches, likes, messages, and purchases weighted by signal strength and recency, with recent listings mixed in for variety and cold starts."
+          - "Added similar-item recommendations and semantic search on the same MiniLM embeddings and pgvector index, running the model in-process instead of through a paid API."
+          - "Designed the full-stack app as a modular monolith, with real-time WebSocket chats tied to each listing."
 
       - name: "[Grizzly](https://github.com/andrianllmm/grizzly)"
         start_date: 2026-08

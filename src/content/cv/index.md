@@ -113,13 +113,13 @@ Driver monitoring system using real-time, on-device computer vision for in-vehic
 
 _Mar 2026 – May 2026_
 
-C2C marketplace for UP Visayas students, replacing scattered Facebook selling posts with structured listings.
+Campus marketplace for UP Visayas students with a content-based recommendation system for listings.
 
-- Built semantic search, similar-item recommendations, and a personalized feed on MiniLM embeddings and pgvector.
+- Built a personalized feed ranking listings against user embeddings, learned from searches, likes, messages, and purchases weighted by signal strength and recency, with recent listings mixed in for variety and cold starts.
 
-- Designed a modular monolith architecture for the full-stack app, shipped in a 3-month Agile cycle.
+- Added similar-item recommendations and semantic search on the same MiniLM embeddings and pgvector index, running the model in-process instead of through a paid API.
 
-- Implemented real-time WebSocket messaging and notifications, with buyer-seller chats tied to each listing.
+- Designed the full-stack app as a modular monolith, with real-time WebSocket chats tied to each listing.
 
 ## **[Grizzly](https://github.com/andrianllmm/grizzly)**
 
