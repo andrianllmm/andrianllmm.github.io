@@ -59,7 +59,7 @@ _FlyRank AI_
 
 # Projects
 
-## **[MIGO](https://github.com/sleeping-angels/migo)**
+## **MIGO** | [Live](https://migoph.pages.dev) | [GitHub](https://github.com/sleeping-angels/migo)
 
 _Mar 2026 – present_
 
@@ -71,7 +71,7 @@ Incident intake system turning residents' Messenger reports into structured inci
 
 - Held recurring on-site interviews and reviews with MDRRMO, validating requirements with them each sprint.
 
-## **[LUNOP](https://github.com/andrianllmm/lunop) (PJDSC 2026)**
+## **LUNOP** (PJDSC 2026) | [Live](https://lunop.andrianllmm.dev) | [GitHub](https://github.com/andrianllmm/lunop)
 
 _Sep 2026 – Nov 2026_
 
@@ -83,7 +83,7 @@ Leptospirosis surge forecasting and response planning tool for the Iloilo City H
 
 - Turned forecasts into ranked barangay priorities and dated actions, refreshed daily via a GitHub Actions job.
 
-## **[SACKTO](https://sackto.vercel.app) (Hack Iloilo 2026 Champion)**
+## **SACKTO** (Hack Iloilo 2026 Champion) | [Live](https://sackto.vercel.app)
 
 _Oct 2026_
 
@@ -97,7 +97,7 @@ Capacity planning platform for the provincial government's Iloilo Rice Processin
 
 - Built dryer, storage, and mill load projections that turn overloaded and idle days into suggested actions.
 
-## **[Manobela](https://github.com/popcorn-prophets/manobela) (TrackTech Hackathon Winner)**
+## **Manobela** (TrackTech Hackathon Winner) | [Live](https://manobela.andrianllmm.dev) | [GitHub](https://github.com/popcorn-prophets/manobela)
 
 _Dec 2025 – Feb 2026_
 
@@ -109,7 +109,7 @@ Driver monitoring system using real-time, on-device computer vision for in-vehic
 
 - Moved inference from a WebRTC backend onto the phone after the hackathon, so monitoring works offline at 10+ fps on a budget device.
 
-## **[Iskommerce](https://github.com/andrianllmm/iskommerce)**
+## **Iskommerce** | [Live](https://iskommerce.andrianllmm.dev) | [GitHub](https://github.com/andrianllmm/iskommerce)
 
 _Mar 2026 – May 2026_
 
@@ -121,7 +121,7 @@ Campus marketplace for UP Visayas students with a content-based recommendation s
 
 - Designed the full-stack app as a modular monolith, with real-time WebSocket chats tied to each listing.
 
-## **[Grizzly](https://github.com/andrianllmm/grizzly)**
+## **Grizzly** | [Live](https://grizzly.andrianllmm.dev) | [GitHub](https://github.com/andrianllmm/grizzly)
 
 _Aug 2026 – present_
 

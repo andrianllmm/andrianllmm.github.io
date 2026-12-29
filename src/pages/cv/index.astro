@@ -14,6 +14,12 @@ if (!entry) {
 }
 
 const { Content, headings } = await render(entry);
+
+// Project headings end with links ("Name | Live | GitHub"); keep only the name.
+const tocHeadings = headings.map((heading) => ({
+  ...heading,
+  text: heading.text.split(" | ")[0],
+}));
 ---
 
 <Layout title={"CV"} description={"Andrian Lloyd Maagma's Curriculum Vitae"}>
@@ -37,9 +43,21 @@ const { Content, headings } = await render(entry);
         </Link>
       </nav>
     </div>
-    <TableOfContents headings={headings} />
-    <article class="animate mt-5">
+    <TableOfContents headings={tocHeadings} />
+    <article class="cv animate mt-5">
       <Content />
     </article>
   </Container>
 </Layout>
+
+<style>
+  /* Only the entry name (bold) is heading-sized; its note and links are secondary. */
+  .cv :global(h2) {
+    font-size: 1rem;
+    font-weight: 400;
+  }
+
+  .cv :global(h2 strong) {
+    font-size: 1.5rem;
+  }
+</style>
