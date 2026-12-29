@@ -258,6 +258,29 @@ export const projects: Project[] = [
     relatedCaseStudies: ["renux"],
   },
   {
+    id: "sackto",
+    title: "SACKTO",
+    description:
+      "Capacity planning for a rice processing complex, with harvest forecasts and SMS booking",
+    startDate: "2026-10",
+    endDate: "2026-10",
+    demoURL: "https://sackto.vercel.app",
+    skills: [
+      "nextjs",
+      "typescript",
+      "python",
+      "pandas",
+      "supabase",
+      "postgresql",
+      "llms",
+      "vercelAiSdk",
+      "tailwind",
+    ],
+    image: "/images/projects/sackto/preview.jpg",
+    relatedCaseStudies: ["sackto"],
+    relatedPosts: ["hackiloilo26-reflections"],
+  },
+  {
     id: "taglid",
     title: "TagLID",
     description:
