@@ -83,6 +83,20 @@ Leptospirosis surge forecasting and response planning tool for the Iloilo City H
 
 - Turned forecasts into ranked barangay priorities and dated actions, refreshed daily via a GitHub Actions job.
 
+## **[SACKTO](https://sackto.vercel.app) (Hack Iloilo 2026 Champion)**
+
+_Oct 2026_
+
+Capacity planning platform for the provincial government's Iloilo Rice Processing Complex.
+
+- Led a 5-person team in a two-day onsite build, splitting work into dependency-mapped issues and reviewed PRs.
+
+- Forecast palay arrivals ~11 weeks ahead from planting reports with a non-negative least squares lag model, reaching 0.86 province-level R² on held-out municipalities.
+
+- Built LLM parsing of farmers' free-text Hiligaynon SMS into structured bookings, confirmed by the farmer before saving, with a keyword fallback when the model is down.
+
+- Built dryer, storage, and mill load projections that turn overloaded and idle days into suggested actions.
+
 ## **[Manobela](https://github.com/popcorn-prophets/manobela) (TrackTech Hackathon Winner)**
 
 _Dec 2025 – Feb 2026_
