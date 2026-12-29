@@ -9,6 +9,7 @@ import { Image } from "astro:assets";
 import capacityImg from "./screenshots/capacity.png";
 import suggestionsImg from "./screenshots/suggestions.png";
 import forecastImg from "./screenshots/forecast.png";
+import smsImg from "./screenshots/sms.png";
 
 {/* prettier-ignore */}
 <Callout type="award">
@@ -31,7 +32,7 @@ The plant manager gets one view of how full the dryers, storage, and mill will b
 
 <Image
   src={capacityImg}
-  alt="Capacity page showing the dryers, storage, and mill"
+  alt="Capacity page showing the dryers over capacity on a Saturday, storage a third full, and the mill near full"
   class="w-full"
 />
 
@@ -57,6 +58,14 @@ For busy and empty days, SACKTO suggests what staff can do about them, like aski
 
 Most farmers use basic phones, so they book by plain SMS. They don't always follow a format, so a text like "Pa-dry ko 40 ka sako" goes to an LLM that pulls out what they want. The farmer confirms before anything is booked.
 
+If something's missing, like the day, SACKTO asks for just that. If the LLM is down, it tries a second provider, then replies with the keyword formats, so booking still works without AI.
+
+<Image
+  src={smsImg}
+  alt="A text thread in Hiligaynon where a farmer books milling, gets asked for the day, and confirms"
+  class="mx-auto w-full max-w-xs"
+/>
+
 ## How we built it
 
 ### Technologies we used
@@ -71,7 +80,7 @@ Most farmers use basic phones, so they book by plain SMS. They don't always foll
 
 ### Code computes, AI reads
 
-Every number in SACKTO comes from code. The LLM only reads messy texts from farmers, and they confirm what it understood. The suggestions don't come from the model either, so staff never see a figure it made up.
+Every number in SACKTO comes from code. The LLM only reads messy texts from farmers, and they confirm what it understood. It even leaves "40 ka sako" as 40 sacks, and code converts that to kilos. The suggestions don't come from the model either, so staff never see a figure it made up.
 
 ```mermaid
 flowchart LR
@@ -80,6 +89,14 @@ flowchart LR
     Farmer --> Code[Code plans]
     Code --> Staff[Staff decide]
 ```
+
+### Forecasting from planting reports
+
+Palay planted today is harvested about three months later, so the province's planting reports already say a lot about what's coming. The model spreads each municipality's planted area over the harvest 11 to 20 weeks later, then multiplies by its usual yield. It learns how much lands in each period with non-negative least squares, pooled across municipalities because we only had the 2025 report.
+
+To test it, I left out one municipality at a time and predicted its harvest from the others. Added up to the whole province, the predictions reached an R² of 0.86. For a single municipality in a single half-month, it dropped to 0.44. So the app shows ranges only for province totals, about 40% either way, and the forecast alone never marks a day as overloaded. Only bookings and accepted offers can.
+
+It still hasn't been tested on another year. IRPC's share of the harvest is also a rough estimate from its 2025 purchases, and the ranges don't cover that.
 
 ## What I learned
 
