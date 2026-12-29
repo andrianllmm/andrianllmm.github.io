@@ -108,7 +108,8 @@ export const projects: Project[] = [
   {
     id: "iskommerce",
     title: "Iskommerce",
-    description: "A closed-campus C2C ecommerce marketplace for UPV students",
+    description:
+      "A campus marketplace for UPV students that recommends listings based on what they browse and buy",
     startDate: "2026-03",
     endDate: "2026-05",
     demoURL: "https://iskommerce.andrianllmm.dev",
