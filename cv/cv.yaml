@@ -52,7 +52,8 @@ cv:
           - "Developed a hybrid RAG pipeline (keyword + semantic retrieval) with source citations, validated against a labeled evaluation set to catch unsupported claims."
 
     projects:
-      - name: "[MIGO](https://github.com/sleeping-angels/migo)"
+      - name: MIGO
+        links: "[Live](https://migoph.pages.dev) | [GitHub](https://github.com/sleeping-angels/migo)"
         start_date: 2026-03
         end_date: present
         summary: "Incident intake system turning residents' Messenger reports into structured incidents for MDRRMO Miagao."
@@ -61,7 +62,9 @@ cv:
           - "Led a 5-person team in two-week Agile sprints, organizing 40+ user stories into epics and parallel tracks."
           - "Held recurring on-site interviews and reviews with MDRRMO, validating requirements with them each sprint."
 
-      - name: "[LUNOP](https://github.com/andrianllmm/lunop) (PJDSC 2026)"
+      - name: LUNOP
+        note: "(PJDSC 2026)"
+        links: "[Live](https://lunop.andrianllmm.dev) | [GitHub](https://github.com/andrianllmm/lunop)"
         start_date: 2026-09
         end_date: 2026-11
         summary: "Leptospirosis surge forecasting and response planning tool for the Iloilo City Health Office."
@@ -70,7 +73,9 @@ cv:
           - "Backtested on held-out storms against seasonal baselines after tree models failed to beat a naive last-week forecast."
           - "Turned forecasts into ranked barangay priorities and dated actions, refreshed daily via a GitHub Actions job."
 
-      - name: "[SACKTO](https://sackto.vercel.app) (Hack Iloilo 2026 Champion)"
+      - name: SACKTO
+        note: "(Hack Iloilo 2026 Champion)"
+        links: "[Live](https://sackto.vercel.app)"
         date: 2026-10
         summary: "Capacity planning platform for the provincial government's Iloilo Rice Processing Complex."
         highlights:
@@ -79,7 +84,9 @@ cv:
           - "Built LLM parsing of farmers' free-text Hiligaynon SMS into structured bookings, confirmed by the farmer before saving, with a keyword fallback when the model is down."
           - "Built dryer, storage, and mill load projections that turn overloaded and idle days into suggested actions."
 
-      - name: "[Manobela](https://github.com/popcorn-prophets/manobela) (TrackTech Hackathon Winner)"
+      - name: Manobela
+        note: "(TrackTech Hackathon Winner)"
+        links: "[Live](https://manobela.andrianllmm.dev) | [GitHub](https://github.com/popcorn-prophets/manobela)"
         start_date: 2025-12
         end_date: 2026-02
         summary: "Driver monitoring system using real-time, on-device computer vision for in-vehicle safety."
@@ -88,7 +95,8 @@ cv:
           - "Built a real-time CV pipeline (MediaPipe, YOLOv8, OpenCV, ONNX Runtime) detecting drowsiness, distraction, and phone use, with calibration and debouncing to cut false alerts."
           - "Moved inference from a WebRTC backend onto the phone after the hackathon, so monitoring works offline at 10+ fps on a budget device."
 
-      - name: "[Iskommerce](https://github.com/andrianllmm/iskommerce)"
+      - name: Iskommerce
+        links: "[Live](https://iskommerce.andrianllmm.dev) | [GitHub](https://github.com/andrianllmm/iskommerce)"
         start_date: 2026-03
         end_date: 2026-05
         summary: "Campus marketplace for UP Visayas students with a content-based recommendation system for listings."
@@ -97,7 +105,8 @@ cv:
           - "Added similar-item recommendations and semantic search on the same MiniLM embeddings and pgvector index, running the model in-process instead of through a paid API."
           - "Designed the full-stack app as a modular monolith, with real-time WebSocket chats tied to each listing."
 
-      - name: "[Grizzly](https://github.com/andrianllmm/grizzly)"
+      - name: Grizzly
+        links: "[Live](https://grizzly.andrianllmm.dev) | [GitHub](https://github.com/andrianllmm/grizzly)"
         start_date: 2026-08
         end_date: present
         summary: "Programming language for tabular data transformation, built from scratch in Rust as an alternative to pandas."
@@ -183,8 +192,11 @@ design:
       name: 24pt
       connections: 9pt
   links:
-    underline: false
-    show_external_link_icon: true
+    underline: true
+    show_external_link_icon: false
+  templates:
+    normal_entry:
+      main_column: "**NAME** NOTE | LINKS\nSUMMARY\nHIGHLIGHTS"
   header:
     connections:
       phone_number_format: international
