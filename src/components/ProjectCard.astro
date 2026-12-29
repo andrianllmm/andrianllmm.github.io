@@ -36,7 +36,7 @@ const skills = project.skills
       <div class="bg-muted/50 aspect-video overflow-hidden rounded-lg" />
     )
   }
-  <div class="flex flex-1 flex-col justify-end gap-1">
+  <div class="flex flex-1 flex-col gap-1">
     <div class="flex items-start justify-between gap-2">
       <div class="line-clamp-2 font-semibold">{project.title}</div>
       {
@@ -50,7 +50,7 @@ const skills = project.skills
     <div class="line-clamp-2 text-sm group-hover:line-clamp-6 sm:line-clamp-3">
       {project.description}
     </div>
-    <div class="text-muted-foreground mt-2 flex gap-1.5 text-xs">
+    <div class="text-muted-foreground mt-auto flex gap-1.5 pt-2 text-xs">
       {project.demoURL && <Icon name="lucide:external-link" class="size-4" />}
       {project.repoURL && <Icon name="lucide:github" class="size-4" />}
       {
