@@ -265,7 +265,7 @@ export const projects: Project[] = [
       "Capacity planning for a rice processing complex, with harvest forecasts and SMS booking",
     startDate: "2026-10",
     endDate: "2026-10",
-    demoURL: "https://sackto.vercel.app",
+    demoURL: "https://sackto.site",
     skills: [
       "nextjs",
       "typescript",
