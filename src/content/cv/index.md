@@ -83,7 +83,7 @@ Leptospirosis surge forecasting and response planning tool for the Iloilo City H
 
 - Turned forecasts into ranked barangay priorities and dated actions, refreshed daily via a GitHub Actions job.
 
-## **SACKTO** (Hack Iloilo 2026 Champion) | [Live](https://sackto.vercel.app)
+## **SACKTO** (Hack Iloilo 2026 Champion) | [Live](https://sackto.site)
 
 _Oct 2026_
 

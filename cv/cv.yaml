@@ -75,7 +75,7 @@ cv:
 
       - name: SACKTO
         note: "(Hack Iloilo 2026 Champion)"
-        links: "[Live](https://sackto.vercel.app)"
+        links: "[Live](https://sackto.site)"
         date: 2026-10
         summary: "Capacity planning platform for the provincial government's Iloilo Rice Processing Complex."
         highlights:
