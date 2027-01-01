@@ -3,11 +3,21 @@ title: "CHANGELOG: 2026"
 description: "Looking back on 2026: my first internships, learning to work with agents, 5 competitions in one month, and a losing project that got a second chance"
 date: "2027-01-01"
 tags: ["reflection", "update"]
-image: "./graph.png"
+image: "./cover.png"
 ---
 
 import { Image } from "astro:assets";
 import graph from "./graph.png";
+import phswImg from "./photos/phsw.jpg";
+import phswIdImg from "./photos/phsw-id.jpg";
+import pscNationalsImg from "./photos/psc-nationals.jpg";
+import trophiesImg from "./photos/trophies.jpg";
+import tracktechWinnerImg from "../tracktech26-reflections/photos/winner.jpg";
+import tracktechChampionImg from "../tracktech26-reflections/photos/champion.jpg";
+import rephTeamImg from "../reph26-reflections/photos/team.jpg";
+import hackIloiloAwardImg from "../hackiloilo26-reflections/photos/award.jpg";
+import pscAwardImg from "../psc11-reflections/photos/award.jpg";
+import hack4govTeamImg from "../hack4gov26-reflections/photos/team.jpg";
 
 Last February, I wrote about [my first 2 years in commits](/posts/my-first-years-in-commits). That post ended just as the year was starting, and a lot has happened since. So here's the rest of it.
 
@@ -51,6 +61,26 @@ $ git log --since=2026-01-01 --reverse
 ## Leading a team for the first time, and winning
 
 The year opened with [TrackTech](/posts/tracktech26-reflections), my first hackathon as a team lead. We built [Manobela](/projects/manobela), an app that watches for drowsy or distracted drivers through a phone camera, and we won.
+
+<figure class="my-4">
+  <div class="grid grid-cols-2 gap-2">
+    <Image
+      src={tracktechWinnerImg}
+      alt="My teammates and me celebrating as TrackTech's winner is announced"
+      class="w-full"
+      data-zoomable
+    />
+    <Image
+      src={tracktechChampionImg}
+      alt="Our team holding the TrackTech champion trophy and certificate"
+      class="w-full"
+      data-zoomable
+    />
+  </div>
+  <figcaption class="text-muted-foreground mt-1 text-center text-sm">
+    (finding out, and then pretending to be calm about it)
+  </figcaption>
+</figure>
 
 This is also where I started using GitHub Copilot more, which still wasn't a lot. I only turned to it near the end, when we were running out of time and I didn't want to do the tedious parts myself.
 
@@ -106,6 +136,38 @@ And in the middle of all that, in October, I joined 5 competitions. My friends a
 - [Hack4Gov](/posts/hack4gov26-reflections): 1st runner-up in the Region VI CTF, for the second year in a row.
 - [Philippine Junior Data Science Challenge](/posts/pjdsc26-reflections): we didn't place, but we made [LUNOP](/projects/lunop), which forecasts leptospirosis surges after floods. None of us knew anything about public health going in.
 
+<figure class="my-4">
+  <div class="grid grid-cols-2 gap-2">
+    <Image
+      src={rephTeamImg}
+      alt="Our team with the 1st runner-up trophy at the REPH AI Summit Hackathon"
+      class="aspect-3/2 w-full object-cover"
+      data-zoomable
+    />
+    <Image
+      src={hackIloiloAwardImg}
+      alt="Our team receiving the Hack Iloilo champion check"
+      class="aspect-3/2 w-full object-cover"
+      data-zoomable
+    />
+    <Image
+      src={pscAwardImg}
+      alt="The sentimo team being named regional champion at the Philippine Startup Challenge"
+      class="aspect-3/2 w-full object-cover"
+      data-zoomable
+    />
+    <Image
+      src={hack4govTeamImg}
+      alt="Our Hack4Gov team with our certificates and banner"
+      class="aspect-3/2 w-full object-cover"
+      data-zoomable
+    />
+  </div>
+  <figcaption class="text-muted-foreground mt-1 text-center text-sm">
+    (REPH, Hack Iloilo, PSC, and Hack4Gov)
+  </figcaption>
+</figure>
+
 This was also the month I started using agents for entire projects. In January, Copilot was doing the tedious parts. By October, agents were building the whole thing. At Hack Iloilo, we spent the entire first day on the problem, the specs, and the issues, and didn't touch code until the second.
 
 ## Pitching at nationals
@@ -113,6 +175,27 @@ This was also the month I started using agents for entire projects. In January, 
 Winning regionals sent sentimo to the Philippine Startup Challenge nationals in November. We didn't make it past the Visayas cluster.
 
 It was my first time at any nationals, and, confession, my first time in Manila. So even without a win, I got a lot out of it. It was Philippine Startup Week, and we got to talk to other founders, especially the ones exhibiting. In January I didn't even have a startup.
+
+<div class="my-4 grid grid-cols-3 gap-2">
+  <Image
+    src={phswImg}
+    alt="Philippine Startup Week 2026 sign at the Quezon City M.I.C.E. Center"
+    class="w-full"
+    data-zoomable
+  />
+  <Image
+    src={phswIdImg}
+    alt="My Philippine Startup Week participant ID"
+    class="w-full"
+    data-zoomable
+  />
+  <Image
+    src={pscNationalsImg}
+    alt="Philippine Startup Challenge banner at the nationals venue"
+    class="w-full"
+    data-zoomable
+  />
+</div>
 
 ## A second chance for a losing project
 
@@ -139,6 +222,13 @@ What I haven't figured out is what this does to my learning. I use AI a lot more
 ## For 2027
 
 I want to stop downplaying myself. Last year, it almost cost me the competitions I'm proudest of.
+
+<Image
+  src={trophiesImg}
+  alt="My hackathon and CTF trophies lined up, with REPH and TrackTech in front"
+  class="aspect-3/2 w-full object-cover object-[50%_55%]"
+  data-zoomable
+/>
 
 I also build a lot of things and barely tell anyone about them (that's why this changelog is so big). So I want to be out there more, and talk about what I'm working on while I'm still working on it. Changelogs shouldn't be annual.
 
