@@ -1,0 +1,145 @@
+---
+title: "CHANGELOG: 2026"
+description: "Looking back on 2026: my first internships, learning to work with agents, 5 competitions in one month, and a losing project that got a second chance"
+date: "2027-01-01"
+tags: ["reflection", "update"]
+image: "./graph.png"
+---
+
+import { Image } from "astro:assets";
+import graph from "./graph.png";
+
+Last February, I wrote about [my first 2 years in commits](/posts/my-first-years-in-commits). That post ended just as the year was starting, and a lot has happened since. So here's the rest of it.
+
+```text
+$ git log --since=2026-01-01 --reverse
+
+* won TrackTech (first time leading a team!)
+* built Iskommerce, a marketplace for our campus
+* won a quantum computing CTF (still not a physicist)
+* got my first internships
+* finished 3 datacamp career tracks
+* built our college's news website
+* maintained renux with 75 stars on GitHub!
+* our very own data science org (became an org officer)
+* 1st runner-up at REPH with a 5-hour project (+₱30k)
+* won Hack Iloilo (+₱100k)
+* co-founded a startup
+* won PSC regionals with our own startup (finally)
+* 1st runner-up at Hack4Gov (again...)
+* competed in PJDSC
+* pitched at nationals at Philippine Startup Week (first time going to Manila)
+* got incubated at SIBOL (a DOST and CHED program for student startups)
+* made a programming language
+* built MIGO with our town's disaster office (Miagao MDRRMO)
+* made my own color theme
+* found an open-source security hole and reported it privately
+```
+
+<figure class="my-4">
+  <Image
+    src={graph}
+    alt="My 2026 GitHub contribution graph, annotated with my projects, internships, and each competition"
+    class="w-full"
+    data-zoomable
+  />
+  <figcaption class="text-muted-foreground mt-1 text-center text-sm">
+    (my 2026, at least the parts GitHub can see)
+  </figcaption>
+</figure>
+
+## Leading a team for the first time, and winning
+
+The year opened with [TrackTech](/posts/tracktech26-reflections), my first hackathon as a team lead. We built [Manobela](/projects/manobela), an app that watches for drowsy or distracted drivers through a phone camera, and we won.
+
+This is also where I started using GitHub Copilot more, which still wasn't a lot. I only turned to it near the end, when we were running out of time and I didn't want to do the tedious parts myself.
+
+## Losing our own org's hackathon
+
+Then in April we joined [KomsaiHack](/posts/komsaihack26-reflections), the hackathon run by our own CS org, and lost.
+
+This one stung because we'd put more time into it than any other hackathon in 2026. We interviewed dorm managers and the local disaster office, and built a [system](/projects/project-hermes) that turns messy chat messages into reports responders can use. The problem was real. But a lot of other teams had built some version of the same thing, and ours didn't stand out.
+
+## Web dev, finally for a class
+
+I'd been doing web dev on my own for a while, so it felt good to finally get graded for it. My team made [Iskommerce](/projects/iskommerce) for our web programming class, a campus marketplace that recommends listings based on what you browse and buy. For database systems, we made [MiaGo](/projects/miago), a food delivery platform for Miagao.
+
+By then I was letting Copilot do whole features. I'd picked that up at KomsaiHack, when we were short on time, and it stuck. I also started reading about skills and MCP servers around here, mostly out of curiosity.
+
+## A quantum CTF, somehow
+
+In June, we won the Visayas leg of the Philippines' first [quantum computing CTF](/posts/qcsp26-reflections). I'd missed some of the workshops for it and never even got the certificate.
+
+## My first internships
+
+I had two over the break, both remote.
+
+At [MorpheLabs](/work/morphelabs), I worked on a [face search](/case-studies/morphevents) for event photos and a [voice agent](/case-studies/morphestate) that books property viewings. But what stuck with me more was the research. Every so often we'd be asked to look into something new in AI, like a model that just came out or a different way of working with one. I'd never had to keep up with the field like that before, and now it's a habit. It also showed me cleverer ways to use AI than just asking it for code.
+
+[FlyRank](/work/flyrank-ai) calls itself an internship, but it was closer to a guided course. You work through assignments at your own pace, then build a [capstone](/case-studies/llm-metering-billing-engine). I didn't have a lot of options at the time, and I got good backend practice out of it, so I don't regret it.
+
+## Finally building our college's news website
+
+I've been the lead web developer of our college's [student publication](/work/pagbutlak) since 2025. We were supposed to rebuild the website that year. Then we were supposed to do it in early 2026. It just never became the priority.
+
+Over the break we finally sat down and built the MVP, with a CMS for the editors and the old articles moved over. We presented it when classes opened. It still hasn't launched.
+
+## Our very own data science org
+
+I'd been a fellow at the [UP Data Science Society](/work/updssoc) since January, but UPV didn't have its own until we started the [UPV Data Science Society](/work/upvdassoc). I joined the election meeting and left as the Research and Development Officer.
+
+It's my first time being an officer of anything. I'll admit it's been pretty chill so far, but it's fun to be there from the start and see how an org works from the inside.
+
+## When every class has a project
+
+Then third year started, and it felt like every class wanted a project. My favorite was for programming languages, where a teammate and I made [Grizzly](/projects/grizzly), a small language for working with tables, written in Rust. I understand pandas a lot better now that I've had to make the same decisions.
+
+And that was just one of them. There was also software engineering, HCI, automata, and assembly.
+
+## 5 competitions in 16 days
+
+And in the middle of all that, in October, I joined 5 competitions. My friends and I called it [hell month](/posts/hell-month).
+
+- [REPH AI Summit Hackathon](/posts/reph26-reflections): 1st runner-up. We had 5 hours, lost about half of them before we started building, and still shipped a [tool that flags customers about to leave](/case-studies/renewal-rescue-desk).
+- [Hack Iloilo](/posts/hackiloilo26-reflections): champion. Around 50 teams applied and 10 got in. We won with [SACKTO](/projects/sackto), which helps a rice processing complex plan around the harvest.
+- [Philippine Startup Challenge regionals](/posts/psc11-reflections): champion for Western Visayas with [sentimo](/work/sentimo), our accounting startup.
+- [Hack4Gov](/posts/hack4gov26-reflections): 1st runner-up in the Region VI CTF, for the second year in a row.
+- [Philippine Junior Data Science Challenge](/posts/pjdsc26-reflections): we didn't place, but we made [LUNOP](/projects/lunop), which forecasts leptospirosis surges after floods. None of us knew anything about public health going in.
+
+This was also the month I started using agents for entire projects. In January, Copilot was doing the tedious parts. By October, agents were building the whole thing. At Hack Iloilo, we spent the entire first day on the problem, the specs, and the issues, and didn't touch code until the second.
+
+## Pitching at nationals
+
+Winning regionals sent sentimo to the Philippine Startup Challenge nationals in November. We didn't make it past the Visayas cluster.
+
+It was my first time at any nationals, and, confession, my first time in Manila. So even without a win, I got a lot out of it. It was Philippine Startup Week, and we got to talk to other founders, especially the ones exhibiting. In January I didn't even have a startup.
+
+## A second chance for a losing project
+
+Our software engineering class needed a project with a real client, and we realized we already had one. The system we lost KomsaiHack with was built on actual interviews with an office that needed it.
+
+So we rebuilt it as [MIGO](/projects/migo). People in Miagao can report incidents through Messenger, and the disaster office gets them in a form it can act on. We kept going back to the office with what we had, and their feedback changed a lot of it. They wanted more detail on who was hurt, and it was their idea to let barangay officials use it too.
+
+I spent most of the last two months of the year on it. This time, we plan to deploy it.
+
+## Going agentic
+
+I moved to Claude Code around July.
+
+The first thing I got wrong was AGENTS.md. I put everything in it. The one in Iskommerce says things like "TypeScript strict mode," which is already in the config, and "explicit over implicit," which means nothing. Now I keep mine to what the code can't tell you, like why we're holding back a dependency in MIGO.
+
+Skills were worth it, though. I mostly use [Matt Pocock's](https://github.com/mattpocock/skills), from grilling me on the plan to the spec, the tickets, TDD, and the review. It's the software engineering I was already supposed to be doing, and agents just make it harder to skip. poteto's [pstack](https://github.com/cursor/plugins/tree/main/pstack) comes from the same place.
+
+The biggest change for me is how much time I spend on specs. Anything I leave out gets filled in with a guess, and it can pass every test and still solve the wrong problem. So I settle what we're building, what we're not, and how we'll know it's done before any code gets written.
+
+I also underestimated what agents could do. Even when they were writing most of the code, I still did the branches, commits, and pull requests myself. Now they do that for me too. I've also tried them on design, illustration, 3D modeling, and video editing, and I even use them with Google Docs, Canva, and Figma. Most of the limits were ones I'd set myself, because I never let them try.
+
+What I haven't figured out is what this does to my learning. I use AI a lot more in my studies now, and sometimes I feel like I don't learn anymore. The last time I wrote code fully by hand was a practical exam in Rust. Another was a practical exam in assembly, which I failed (that one was hard, to be fair). AI was also banned at a CTF I joined in October, and going back to search engines (i know what a disaster...) took some getting used to. But it can really help too. I once used it to build a Turing machine visualizer to review for my automata class.
+
+## For 2027
+
+I want to stop downplaying myself. Last year, it almost cost me the competitions I'm proudest of.
+
+I also build a lot of things and barely tell anyone about them (that's why this changelog is so big). So I want to be out there more, and talk about what I'm working on while I'm still working on it. Changelogs shouldn't be annual.
+
+Happy new year!
